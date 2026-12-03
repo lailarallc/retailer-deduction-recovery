@@ -4,7 +4,6 @@
 # U19 owes its key; listed=no: U22 works it down. Generated from the 2026-11-15 manifest pass.
 file_line	printed	exact_value	meaning	source	kind	listed
 README.md:20	~65%	64.4	simulated recovery on strong-evidence disputes with fixes on (win probability, digital_complete evidence) [not a keyable figure: a simulation input (WIN_PROB.digital_complete), not a measured figure]	constant frontend/src/sankey/domain.ts:94 WIN_PROB.digital_complete = 0.644	assumption	no
-README.md:78	50 SKUs	50	SKU universe, all time	reference/canonical_values.json universe.skus_total.all_time	prose-only	no
 README.md:78	5 product lines	5	product-line count	reference/canonical_values.json universe.product_lines.all_time	prose-only	no
 README.md:78	6 retailers	6	retailer count	reference/canonical_values.json universe.retailers.all_time	prose-only	no
 README.md:78	3 distributors	3	distributor count	reference/canonical_values.json universe.distributors.all_time	prose-only	no
@@ -26,7 +25,6 @@ frontend/src/scorecard/RetailerScorecardView.tsx:42	OTIF (3% of COGS)	3	Walmart 
 tests/test_canonical_regression.py:100	5	5	product lines in baked product_master (asserted literal)	reference/canonical_values.json universe.product_lines.all_time	warehouse-query	no
 tests/test_canonical_regression.py:115	9	9	trade partners in summary.json (asserted literal)	summary.json by_retailer length	repo-export	no
 tests/test_canonical_regression.py:136	9	9	deduction types in by_type (asserted literal)	summary.json by_type length	repo-export	no
-tests/test_canonical_regression.py:9	retailer-only ~$1.12M	1116467.53	retailer-only deductions trailing 36m (docstring)	reference/canonical_values.json deductions.retailer_total.trailing_36m	prose-only	no
 tests/test_demo_golden.py:102	5.39	5.39	labor work-years, whole window (labor_hours/2080)	summary.json totals.fte_equivalent (labor_hours 11206.2)	repo-export	no
 tests/test_demo_golden.py:106	1.7	1.747	annualized FTE (labor_hours x12/37/2080)	summary.json totals.labor_hours = 11206.2	repo-export	no
 tests/test_demo_golden.py:66	37	37	window months	summary.json window.months	repo-export	no
