@@ -135,9 +135,11 @@ export default function App() {
       <header>
         <h1>Cinderhaven Provisions — Retailer Deductions</h1>
         <p className="hero-lede">
-          Cinderhaven recovers ~42% of every disputed dollar. The problem isn&apos;t
-          winning — it&apos;s filing: roughly two-thirds of deductions are written
-          off without a fight, so only ~15% of deduction dollars ever come back.
+          Cinderhaven recovers about 42% of every disputed dollar (recovered dollars
+          over all dollars disputed, open and closed). On closed disputes alone, it
+          recovers 49.8% of the dollars at stake. The problem isn&apos;t winning. It
+          is filing: roughly two-thirds of deductions are written off without a
+          fight, so only ~15% of deduction dollars ever come back.
           This tool traces each of the ${(summary.totals.deductions_dollar / 1e6).toFixed(2)}M
           in deductions through the five compounding failures that keep the money
           unclaimed — and what each operational fix is worth.

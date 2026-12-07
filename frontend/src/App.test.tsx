@@ -211,6 +211,10 @@ describe("App chapter navigation", () => {
     const hero = document.querySelector(".hero-lede") as HTMLElement;
     expect(hero).toBeTruthy();
     expect(hero.textContent).toContain("of every disputed dollar");
+    // 2026-12-06: each rate names its base. 42% = recovered $ / all disputed $
+    // (open and closed); 49.8% = recovered $ / $ in closed disputes.
+    expect(hero.textContent).toMatch(/recovered dollars\s+over all dollars disputed, open and closed/);
+    expect(hero.textContent).toMatch(/On closed disputes alone, it\s+recovers 49\.8% of the dollars at stake/);
     expect(hero.textContent).not.toMatch(/of the disputes it files/i);
   });
 
