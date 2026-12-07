@@ -58,6 +58,17 @@ describe("demo golden — domain layer reproduces exported summary", () => {
     expect(kpis.recovered / disputedDollars).toBeCloseTo(0.419, 3);
   });
 
+  it("hero basis: recovered / closed-dispute dollars ~= 49.8% (pending excluded)", () => {
+    // The hero's second rate. Dollar-weighted, not a won/closed count
+    // (that count rate is 1595 / 5050 = 31.6%). Partial wins count their
+    // recovered dollars. Same figure the dispute blog post cites.
+    const closed = deductions.filter((d) => d.dispute && d.dispute.outcome !== "pending");
+    expect(closed.length).toBe(5050);
+    const closedDollars = closed.reduce((s, d) => s + d.amount, 0);
+    expect(closedDollars).toBeCloseTo(394789.34, 2);
+    expect(kpis.recovered / closedDollars).toBeCloseTo(0.498, 3);
+  });
+
   it("hero basis: recovered / total dollars ~= 15%", () => {
     expect(kpis.recovered / kpis.dollar).toBeCloseTo(0.146, 3);
   });
