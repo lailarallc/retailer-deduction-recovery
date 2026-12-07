@@ -3,7 +3,7 @@ import type { Deduction, RetailersById, Summary } from "./types";
 import { loadDeductions, loadRetailers, loadSummary, formatDollars, formatPercent, formatCount } from "./data";
 import { isOnSelectedPath, TYPE_OPTIONS, type Selection } from "./sankey/domain";
 import type { DateRange } from "./TimeRangeSelector";
-import { computeKpis } from "./computeKpis";
+import { computeKpis, heroRates } from "./computeKpis";
 import Kpi from "./Kpi";
 import CohortBar from "./CohortBar";
 import TimeRangeSelector from "./TimeRangeSelector";
@@ -104,8 +104,11 @@ export default function App() {
     [selection, dateRange, filteredDeductions]
   );
 
+  // Hero rates come from the full shipped dataset, never the filtered cohort.
+  const hero = useMemo(() => (deductions ? heroRates(deductions) : null), [deductions]);
+
   if (error) return <div className="error">Error loading data: {error}</div>;
-  if (!summary || !deductions) return <div className="loading">Loading…</div>;
+  if (!summary || !deductions || !hero) return <div className="loading">Loading…</div>;
 
   const { totals } = summary;
   const kpiCount = filteredKpis?.count ?? totals.deductions_count;
@@ -133,16 +136,17 @@ export default function App() {
       <main className="lailara-main">
     <div className="app">
       <header>
-        <h1>Cinderhaven Provisions — Retailer Deductions</h1>
+        <h1>Cinderhaven Provisions: Retailer Deductions</h1>
         <p className="hero-lede">
-          Cinderhaven recovers about 42% of every disputed dollar (recovered dollars
-          over all dollars disputed, open and closed). On closed disputes alone, it
-          recovers 49.8% of the dollars at stake. The problem isn&apos;t winning. It
-          is filing: roughly two-thirds of deductions are written off without a
-          fight, so only ~15% of deduction dollars ever come back.
+          Cinderhaven recovers about {Math.round(hero.recoveredOverDisputed * 100)}% of
+          every disputed dollar (recovered dollars over all dollars disputed, open and
+          closed). On closed disputes alone, it recovers{" "}
+          {formatPercent(hero.recoveredOverClosed)} of the dollars at stake. The problem
+          isn&apos;t winning. It is filing: roughly two-thirds of deductions are
+          written off without a fight, so only ~15% of deduction dollars ever come back.
           This tool traces each of the ${(summary.totals.deductions_dollar / 1e6).toFixed(2)}M
           in deductions through the five compounding failures that keep the money
-          unclaimed — and what each operational fix is worth.
+          unclaimed, and what each operational fix is worth.
         </p>
         <p className="subtitle">
           Synthetic dataset · window {summary.window.start} to {summary.window.end} ({summary.window.months} months)
