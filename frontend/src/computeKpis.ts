@@ -28,3 +28,23 @@ export function computeKpis(ds: Deduction[]) {
     laborHours,
   };
 }
+
+// The two recovery rates the hero states, each on its own base (dollars):
+//   recoveredOverDisputed = recovered / all disputed dollars, open and closed
+//   recoveredOverClosed   = recovered on closed disputes / dollars in closed
+//                           disputes (pending excluded)
+export function heroRates(ds: Deduction[]) {
+  const k = computeKpis(ds);
+  let closedDollar = 0;
+  let closedRecovered = 0;
+  for (const d of ds) {
+    if (d.dispute && d.dispute.outcome !== "pending") {
+      closedDollar += d.amount;
+      closedRecovered += d.dispute.recovered_amount || 0;
+    }
+  }
+  return {
+    recoveredOverDisputed: k.recovered / (k.dollar - k.noDisputeDollar),
+    recoveredOverClosed: closedRecovered / closedDollar,
+  };
+}

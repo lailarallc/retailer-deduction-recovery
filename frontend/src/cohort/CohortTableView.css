@@ -11,6 +11,23 @@
 
 .cohort-table col { width: 12.5%; }
 
+/* Below the desktop breakpoint (1025px) eight equal columns are narrower
+   than their nowrap content, so text from one cell ran into the next.
+   Let columns size to content instead; the table then grows past the
+   wrapper and .table-scroll scrolls it sideways (design system: tables
+   get a horizontal scroll wrapper on small screens). */
+@media (max-width: 1024px) {
+  .cohort-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cohort-table {
+    table-layout: auto;
+  }
+
+  .cohort-table col { width: auto; }
+}
+
 .cohort-table th {
   background: var(--surface);
   padding: 8px 12px;
