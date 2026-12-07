@@ -156,3 +156,15 @@ cinderhaven-data-platform.
 (cinderhaven-data-platform).
 
 **Tags:** dbt, data tests, calibration, tolerance, recovery rates
+
+### 2026-12-07 — Brief assumed 49.8% was a by-count win rate
+
+**Attempted:** The lead's brief suggested hero copy reading "49.8% of closed disputes won (by count)".
+
+**Why it didn't work:** 49.8% is recovered dollars over dollars in closed disputes. By count, 1,595 of 5,050 closed disputes were won: 31.6%. The suggested wording would have printed a false basis.
+
+**What we tried instead:** Recomputed the basis read-only from deductions.json before writing copy; the hero says "of the dollars at stake", and a test now derives both rates from the data.
+
+**Status:** Resolved
+
+**Tags:** basis, win rate, dollars vs count, hero copy, 49.8

@@ -887,3 +887,13 @@ tree clean on main.
 done. Remaining PLAN.md items: friend preview + feedback incorporation.
 
 ---
+
+## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
+
+**Started from:** Prompt B, job 4: hero "~42% of every disputed dollar" read as conflicting with the posts' 49.8%, and the cohort table columns collided on narrow screens.
+
+**Did:** PR #17 (`pb/hero-basis-cohort-table`). Both rates are the same $196,695 recovered: 42% over all disputed dollars, open and closed ($469,194); 49.8% over dollars in closed disputes ($394,789). By count only 31.6% of closed disputes were won, so any copy must say "of dollars". The hero now states both bases and computes both rates from the shipped data (`heroRates` in computeKpis.ts) with a test against summary.json and deductions.json. Long dashes fixed in the h1, title and hero. Cohort table sizes columns to content and scrolls below 1025px; the cohort bar is static at 640px and below.
+
+**State:** PR #17 open, not merged; 77 frontend tests pass; CI client-mode, drift x2, golden, golden-js pass.
+
+**Next:** Owner merges PR #17. Open: README:20 "~42% to ~65%" basis for the 65% not checked; table rows under the 44px touch target; the shared frame header covers content when scrolling on mobile. Remove worktree `retailer-deduction-recovery-pb-hero` (frontend/node_modules is a link) after merge.
