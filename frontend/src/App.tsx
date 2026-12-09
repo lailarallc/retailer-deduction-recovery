@@ -306,7 +306,7 @@ export default function App() {
       </main>
       <footer className="lailara-footer">
         <div className="lailara-footer-inner">
-          <p>Built by <a href="https://lailarallc.com" target="_blank" rel="noopener noreferrer">Lailara LLC</a></p>
+          <p>Built by <a href="https://lailarallc.com" target="_blank" rel="noopener noreferrer">Lailara LLC</a>: data hygiene and process hygiene.</p>
           <p className="lailara-footer-note">Data: Cinderhaven Provisions synthetic dataset.</p>
         </div>
       </footer>
