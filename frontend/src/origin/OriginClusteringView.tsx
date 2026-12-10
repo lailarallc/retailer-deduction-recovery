@@ -351,7 +351,7 @@ export default function OriginClusteringView({
                         </span>
                       </>
                     ) : (
-                      <span className="muted">—</span>
+                      <span className="muted">n/a</span>
                     )}
                   </td>
                   <td>
@@ -363,7 +363,7 @@ export default function OriginClusteringView({
                         </span>
                       </>
                     ) : (
-                      <span className="muted">—</span>
+                      <span className="muted">n/a</span>
                     )}
                   </td>
                   <td className="num">{formatPercent(c.recoveryRate)}</td>

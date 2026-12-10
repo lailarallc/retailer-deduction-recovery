@@ -182,7 +182,7 @@ function DeductionDetail({
           <span className="muted">vs. {formatDollars(peerAvg)} avg</span>
         </KV>
         <KV label="Share of peer $">
-          {peerTotal ? formatPercent(deduction.amount / peerTotal, 2) : "—"}
+          {peerTotal ? formatPercent(deduction.amount / peerTotal, 2) : "n/a"}
         </KV>
       </ExplorerCard>
 
@@ -198,7 +198,7 @@ function DeductionDetail({
               {readableEvidenceQuality(deduction.dispute.evidence_quality)}
             </p>
             <KV label="Pack verification">
-              {deduction.pack_record?.pack_verification?.replace(/_/g, " ") ?? "—"}
+              {deduction.pack_record?.pack_verification?.replace(/_/g, " ") ?? "n/a"}
             </KV>
             <KV label="Submitted">
               {deduction.dispute.evidence?.length ?? 0} item

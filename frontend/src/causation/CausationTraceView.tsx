@@ -274,7 +274,7 @@ function buildOrderChainEvents(d: Deduction): TimelineEvent[] {
     if (paperOnly) flags.push("paper evidence");
 
     events.push({
-      dateLabel: d.pack_record.pack_date ?? d.order?.requested_ship_date ?? "—",
+      dateLabel: d.pack_record.pack_date ?? d.order?.requested_ship_date ?? "n/a",
       step: "Pack & label",
       detail: (
         <>
@@ -398,7 +398,7 @@ function buildStandardEvents(d: Deduction): TimelineEvent[] {
         detail: (
           <>
             Filed via{" "}
-            {d.dispute.filing_method?.replace(/_/g, " ") ?? "—"} with{" "}
+            {d.dispute.filing_method?.replace(/_/g, " ") ?? "n/a"} with{" "}
             <strong>{evidenceCount}</strong> item
             {evidenceCount === 1 ? "" : "s"} (
             {d.dispute.evidence_quality.replace(/_/g, " ")}).{" "}

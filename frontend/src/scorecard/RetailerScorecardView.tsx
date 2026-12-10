@@ -338,7 +338,7 @@ function ScorecardCard({
         />
         <Metric
           label="Top type"
-          value={s.topType ? s.topType.type.replace(/_/g, " ") : "—"}
+          value={s.topType ? s.topType.type.replace(/_/g, " ") : "n/a"}
           sub={s.topType ? formatPercent(s.topType.share) : ""}
         />
         <Metric

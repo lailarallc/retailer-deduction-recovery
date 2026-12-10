@@ -291,10 +291,10 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
                   <td>{d.deduction_type.replace(/_/g, " ")}</td>
                   <td>{EVIDENCE_LABEL[evidence]}</td>
                   <td className="num">{formatDollars(d.amount)}</td>
-                  <td className="num">{d.dispute_deadline ?? "—"}</td>
+                  <td className="num">{d.dispute_deadline ?? "n/a"}</td>
                   <td className={`num pressure-days pressure-days-${bucket}`}>
                     {days === null
-                      ? "—"
+                      ? "n/a"
                       : days < 0
                       ? `${-days}d ago`
                       : `${days}d`}

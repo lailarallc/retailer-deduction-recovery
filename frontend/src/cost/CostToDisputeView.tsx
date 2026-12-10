@@ -389,7 +389,7 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
                   <td className="num">
                     {p.laborHours > 0
                       ? `${p.laborHours.toFixed(1)} hr`
-                      : <span className="muted">—</span>}
+                      : <span className="muted">n/a</span>}
                   </td>
                   <td className={`num cost-ev cost-ev-${p.bucket}`}>
                     {formatDollars(p.ev)}

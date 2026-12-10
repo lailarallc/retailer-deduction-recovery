@@ -429,7 +429,7 @@ export default function RecoverySimulationView({ cohort }: Props) {
         <div className="sim-compare-row sim-compare-savings">
           <div className="sim-compare-label">Savings vs today</div>
           <div className="sim-compare-cell">
-            <span className="muted">—</span>
+            <span className="muted">n/a</span>
           </div>
           <div className="sim-compare-cell">
             <strong className={savings > 0 ? "sim-savings-pos" : ""}>

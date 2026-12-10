@@ -322,14 +322,14 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
                     <tr key={d.deduction_id}>
                       <td className="audit-id">{d.deduction_id}</td>
                       <td>{partnerLabel(d.retailer, true)}</td>
-                      <td>{d.post_audit?.auditor_name ?? "—"}</td>
+                      <td>{d.post_audit?.auditor_name ?? "n/a"}</td>
                       <td>
                         {d.post_audit
                           ? `${d.post_audit.audit_period_start} → ${d.post_audit.audit_period_end}`
-                          : "—"}
+                          : "n/a"}
                       </td>
                       <td className="num">
-                        {d.post_audit?.lookback_months ?? "—"} mo
+                        {d.post_audit?.lookback_months ?? "n/a"} mo
                       </td>
                       <td className="num">{formatDollars(d.amount)}</td>
                       <td>

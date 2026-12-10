@@ -161,7 +161,7 @@ export default function CohortTableView({ cohort, onSelectDeduction, activeDeduc
                 <td className="num">
                   {retrievalHours(d) != null
                     ? retrievalHours(d)!.toFixed(1)
-                    : "—"}
+                    : "n/a"}
                 </td>
               </tr>
             ))}
