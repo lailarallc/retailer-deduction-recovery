@@ -141,7 +141,8 @@ export default function App() {
           Cinderhaven recovers about {Math.round(hero.recoveredOverDisputed * 100)}% of
           every disputed dollar (recovered dollars over all dollars disputed, open and
           closed). On closed disputes alone, it recovers{" "}
-          {formatPercent(hero.recoveredOverClosed)} of the dollars at stake. The problem
+          {formatPercent(hero.recoveredOverClosed)} of the dollars at stake. Both rates
+          count retailer and distributor disputes together. The problem
           isn&apos;t winning. It is filing: roughly two-thirds of deductions are
           written off without a fight, so only ~15% of deduction dollars ever come back.
           This tool traces each of the ${(summary.totals.deductions_dollar / 1e6).toFixed(2)}M
