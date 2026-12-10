@@ -171,7 +171,7 @@ export default function OriginClusteringView({
         <h2>Origin clustering</h2>
         <p className="section-description">
           Instead of grouping deductions by retailer or type, this groups
-          them by where in Cinderhaven's operation they came from — the
+          them by where in Cinderhaven's operation they came from: the
           carrier that moved the shipment, whether the label was scannable,
           how the pack was verified, and what format the evidence took. If
           one carrier or one pack-verification gap generates most of the
@@ -182,7 +182,7 @@ export default function OriginClusteringView({
         <p className="origin-empty section-empty">
           {cohort.length === 0
             ? "No deductions in the current cohort."
-            : "Current cohort is slotting only — negotiated costs have no operational origin (no shipment, no pack, no carrier)."}
+            : "Current cohort is slotting only: negotiated costs have no operational origin (no shipment, no pack, no carrier)."}
         </p>
       </section>
     );
@@ -196,7 +196,7 @@ export default function OriginClusteringView({
           <p className="section-description">
             Instead of grouping deductions by retailer or type, this
             groups them by where in Cinderhaven's operation they came
-            from — the carrier that moved the shipment, whether the label
+            from: the carrier that moved the shipment, whether the label
             was scannable, how the pack was verified, and what format the
             evidence took. If one carrier or one pack-verification gap
             generates most of the labeling fines, the fix is specific and
@@ -204,7 +204,7 @@ export default function OriginClusteringView({
             Click any cluster to see the individual deductions behind it.
           </p>
           <p className="origin-context section-context">
-            Where the deductions come from operationally — by carrier,
+            Where the deductions come from operationally: by carrier,
             label decision, pack verification system, and evidence format.
             Concentration scores show how much of the cohort flows through
             a single cluster: high concentration means a targeted fix, low
@@ -218,7 +218,7 @@ export default function OriginClusteringView({
           <h3>Concentration by dimension</h3>
           <p className="origin-section-desc">
             Sorted by top-cluster share. Pack-verification and label
-            choices tend to be one-or-two-bucket dimensions — a fix to
+            choices tend to be one-or-two-bucket dimensions: a fix to
             those resets most of the portfolio.
           </p>
         </header>
@@ -276,7 +276,7 @@ export default function OriginClusteringView({
 
       <div className="origin-detail">
         <header className="origin-section-head">
-          <h3>{activeDimLabel} — clusters</h3>
+          <h3>{activeDimLabel}: clusters</h3>
           <p className="origin-section-desc">
             Each cluster is one operational origin point. Filter writes a
             cohort selection so the rest of the app scopes to that origin;
@@ -351,7 +351,7 @@ export default function OriginClusteringView({
                         </span>
                       </>
                     ) : (
-                      <span className="muted">—</span>
+                      <span className="muted">n/a</span>
                     )}
                   </td>
                   <td>
@@ -363,7 +363,7 @@ export default function OriginClusteringView({
                         </span>
                       </>
                     ) : (
-                      <span className="muted">—</span>
+                      <span className="muted">n/a</span>
                     )}
                   </td>
                   <td className="num">{formatPercent(c.recoveryRate)}</td>

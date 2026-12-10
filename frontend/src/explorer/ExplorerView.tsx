@@ -149,7 +149,7 @@ function DeductionDetail({
         <KV label="Code">
           {deduction.code ? (
             <>
-              <strong>{deduction.code.code}</strong> — {deduction.code.name}
+              <strong>{deduction.code.code}</strong>: {deduction.code.name}
             </>
           ) : (
             <span className="muted">no code</span>
@@ -182,7 +182,7 @@ function DeductionDetail({
           <span className="muted">vs. {formatDollars(peerAvg)} avg</span>
         </KV>
         <KV label="Share of peer $">
-          {peerTotal ? formatPercent(deduction.amount / peerTotal, 2) : "—"}
+          {peerTotal ? formatPercent(deduction.amount / peerTotal, 2) : "n/a"}
         </KV>
       </ExplorerCard>
 
@@ -198,7 +198,7 @@ function DeductionDetail({
               {readableEvidenceQuality(deduction.dispute.evidence_quality)}
             </p>
             <KV label="Pack verification">
-              {deduction.pack_record?.pack_verification?.replace(/_/g, " ") ?? "—"}
+              {deduction.pack_record?.pack_verification?.replace(/_/g, " ") ?? "n/a"}
             </KV>
             <KV label="Submitted">
               {deduction.dispute.evidence?.length ?? 0} item
@@ -216,7 +216,7 @@ function DeductionDetail({
             <p className="explorer-prose">
               {deduction.pack_record
                 ? `Pack record exists (${deduction.pack_record.evidence_format.replace(/_/g, " ")})`
-                : "No pack record on file"} — but no one assembled and filed a dispute.
+                : "No pack record on file"}, but no one assembled and filed a dispute.
               {!deduction.dispute_deadline && " No published dispute window means no clock pressure."}
             </p>
           </>
@@ -329,16 +329,16 @@ function rootCauseProse(d: Deduction): string {
     const lookback = d.post_audit?.lookback_months;
     return `Retroactive clawback from a post-audit review by ${auditor}${
       lookback ? `, looking back ${lookback} months` : ""
-    }. Post-audit claims sidestep the original pack and shipment evidence — they need their own documentation chain.`;
+    }. Post-audit claims sidestep the original pack and shipment evidence. They need their own documentation chain.`;
   }
   const cause = rootCauseFor(d);
   switch (cause) {
     case "Non-scannable label":
-      return "The shipment used Cinderhaven's generic label, not the retailer-specific compliant label this account requires. Without a scannable barcode, receiving hand-counts cases — a process that systematically undercounts and creates a perceived shortage even when the correct quantity was loaded.";
+      return "The shipment used Cinderhaven's generic label, not the retailer-specific compliant label this account requires. Without a scannable barcode, receiving hand-counts cases, a process that systematically undercounts and creates a perceived shortage even when the correct quantity was loaded.";
     case "BOL signed short":
       return "The bill of lading was signed marking a real shortage at the receiving dock. The carrier and the receiver agreed at the moment of delivery that fewer units arrived than were invoiced.";
     case "Pack/pick mismatch":
-      return "Pack record shows units packed differed from units picked. A counting error inside the warehouse — not the carrier or the receiver — created the gap.";
+      return "Pack record shows units packed differed from units picked. A counting error inside the warehouse, not the carrier or the receiver, created the gap.";
     case "Generic label":
       return "Pack record shows label_type_used = generic. The retailer charges back per case for non-compliant labels regardless of whether the shipment was otherwise correct.";
     case "Pallet noncompliance":
@@ -350,11 +350,11 @@ function rootCauseProse(d: Deduction): string {
     case "Promo program":
       return "MCB / scan-down billback flowing back from a retailer promotion. These are contractually owed but routinely arrive without the matching promo agreement on file, creating disputes by default.";
     case "Pricing discrepancy":
-      return "Invoice price doesn't match the retailer's expected cost — often a lag between a negotiated price change and the updated price file in the retailer's system. Defending requires the signed pricing agreement and effective dates.";
+      return "Invoice price doesn't match the retailer's expected cost: often a lag between a negotiated price change and the updated price file in the retailer's system. Defending requires the signed pricing agreement and effective dates.";
     case "Opaque remittance":
-      return "Vague remittance line — no PO, no specific reason. Investigating decodes some; many remain unmapped to a specific shipment or invoice.";
+      return "Vague remittance line: no PO, no specific reason. Investigating decodes some; many remain unmapped to a specific shipment or invoice.";
     case "Heat exposure in transit":
-      return "Product exposed to excessive heat during transit — trailer parked in sun, unventilated transfer dock, or prolonged staging without climate control. Shelf-stable product can still degrade visibly (label discoloration, seal softening, texture changes). Receiving rejects the affected pallets; defending it requires carrier delivery records and signed-off receiving photos.";
+      return "Product exposed to excessive heat during transit: trailer parked in sun, unventilated transfer dock, or prolonged staging without climate control. Shelf-stable product can still degrade visibly (label discoloration, seal softening, texture changes). Receiving rejects the affected pallets; defending it requires carrier delivery records and signed-off receiving photos.";
     case "Expired / short-dated at receiving":
       return "Receiving measures days-on-shelf against the retailer's minimum-life threshold (often 60-75% of total shelf life remaining) and rejects what doesn't meet it. Common when production-to-delivery cycle is long or the retailer slows moving the product through.";
     case "Quality complaint at receiving":
@@ -363,8 +363,8 @@ function rootCauseProse(d: Deduction): string {
       return "Pallets arrived intact in count but with damage that affected product condition (crushing, pressure marks, packaging compromise). The shipment's BOL may be signed clean for count even when condition fails inspection.";
     case "Other spoilage":
       return "Product-condition deduction at receiving without a specific sub-cause encoded. Defending these requires the same evidence chain as the named spoilage causes.";
-    case "Not disputable — negotiated cost":
-      return "Slotting / new-item / planogram-reset / shelf-placement fee. Contractually agreed up front in exchange for shelf space, not assessed as a penalty. Routing it through the failure pipeline would be misleading — it isn't an operational failure or a recoverable loss, it's the negotiated cost of access. Tracked here because it shows up on the same remittances and matters for net margin, but no dispute path applies.";
+    case "Not disputable: negotiated cost":
+      return "Slotting / new-item / planogram-reset / shelf-placement fee. Contractually agreed up front in exchange for shelf space, not assessed as a penalty. Routing it through the failure pipeline would be misleading: it isn't an operational failure or a recoverable loss, it's the negotiated cost of access. Tracked here because it shows up on the same remittances and matters for net margin, but no dispute path applies.";
     default:
       return "";
   }
@@ -396,9 +396,9 @@ function timelinessHeadline(d: Deduction): string {
 
   if (!d.dispute) {
     const days = Math.floor((deadline.getTime() - AS_OF_DATE.getTime()) / 86_400_000);
-    if (days < 0) return `Past deadline ${Math.abs(days)} days ago — never filed`;
-    if (days === 0) return "Deadline is today — never filed";
-    return `${days} days to deadline — never filed`;
+    if (days < 0) return `Past deadline ${Math.abs(days)} days ago, never filed`;
+    if (days === 0) return "Deadline is today, never filed";
+    return `${days} days to deadline, never filed`;
   }
 
   if (d.dispute.filed_date) {

@@ -51,7 +51,7 @@ const BUCKET_LABEL: Record<Bucket, string> = {
 
 const BUCKET_RANGE: Record<Bucket, string> = {
   critical: "≤ 7 days",
-  expiring: "8–30 days",
+  expiring: "8-30 days",
   active: "> 30 days",
   expired: "passed",
   no_deadline: "not published",
@@ -143,7 +143,7 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
           Every open deduction is mapped on a horizontal timeline against
           its retailer's specific dispute deadline. Green means there's
           still time to file. Yellow means the window is closing within
-          the next week. Red means the deadline has passed — that money
+          the next week. Red means the deadline has passed: that money
           is gone regardless of evidence quality. Deductions are grouped
           by retailer so you can see which retailer's deadlines are most
           urgent. Use this to triage: file the ones about to expire before
@@ -166,7 +166,7 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
             Every open deduction is mapped on a horizontal timeline against
             its retailer's specific dispute deadline. Green means there's
             still time to file. Yellow means the window is closing within
-            the next week. Red means the deadline has passed — that money
+            the next week. Red means the deadline has passed: that money
             is gone regardless of evidence quality. Deductions are grouped
             by retailer so you can see which retailer's deadlines are most
             urgent. Use this to triage: file the ones about to expire
@@ -204,7 +204,7 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
           <p className="pressure-crosstab-desc">
             Time pressure compounds with weak evidence. The fastest-expiring
             deductions are also the ones most likely to have only paper or no
-            records — even filing on time wins very few of these.
+            records. Even filing on time wins very few of these.
           </p>
         </header>
         <table className="pressure-crosstab-table data-table">
@@ -258,7 +258,7 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
         <header className="pressure-table-header">
           <h3>
             {selectedBucket === "all"
-              ? `Urgent — file now (${formatCount(urgentCount)} · ${formatDollars(urgentDollars)})`
+              ? `Urgent: file now (${formatCount(urgentCount)} · ${formatDollars(urgentDollars)})`
               : `${BUCKET_LABEL[selectedBucket]}`}
           </h3>
           <span className="pressure-table-count">
@@ -291,10 +291,10 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
                   <td>{d.deduction_type.replace(/_/g, " ")}</td>
                   <td>{EVIDENCE_LABEL[evidence]}</td>
                   <td className="num">{formatDollars(d.amount)}</td>
-                  <td className="num">{d.dispute_deadline ?? "—"}</td>
+                  <td className="num">{d.dispute_deadline ?? "n/a"}</td>
                   <td className={`num pressure-days pressure-days-${bucket}`}>
                     {days === null
-                      ? "—"
+                      ? "n/a"
                       : days < 0
                       ? `${-days}d ago`
                       : `${days}d`}

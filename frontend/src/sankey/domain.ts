@@ -87,7 +87,7 @@ export function isOperational(d: Deduction): boolean {
   return OPERATIONAL_TYPES.has(d.deduction_type);
 }
 
-export const SLOTTING_TERMINAL_LABEL = "Not disputable — negotiated cost";
+export const SLOTTING_TERMINAL_LABEL = "Not disputable: negotiated cost";
 
 
 export const WIN_PROB: Record<string, number> = {
@@ -123,10 +123,10 @@ const OUTCOME_LABELS: Record<string, string> = {
   partial: "Partial win",
   pending: "Pending",
   lost: "Lost",
-  lost_evidence: "Lost — evidence",
-  lost_deadline: "Lost — deadline",
-  lost_no_response: "Lost — no response",
-  lost_other: "Lost — other",
+  lost_evidence: "Lost: evidence",
+  lost_deadline: "Lost: deadline",
+  lost_no_response: "Lost: no response",
+  lost_other: "Lost: other",
   abandoned: "Abandoned",
 };
 
@@ -357,9 +357,9 @@ export const OUTCOME_COLORS: Record<string, string> = {
   Pending:              "#b3b3b3", // London-70
   Abandoned:            "#b82d4a", // Tokyo-40
   Lost:                 "#b82d4a", // Tokyo-40
-  "Lost — evidence":    "#b82d4a", // Tokyo-40
-  "Lost — deadline":    "#b82d4a", // Tokyo-40
-  "Lost — no response": "#b82d4a", // Tokyo-40
-  "Lost — other":       "#b82d4a", // Tokyo-40
+  "Lost: evidence":    "#b82d4a", // Tokyo-40
+  "Lost: deadline":    "#b82d4a", // Tokyo-40
+  "Lost: no response": "#b82d4a", // Tokyo-40
+  "Lost: other":       "#b82d4a", // Tokyo-40
   "Never filed":        "#b82d4a", // Tokyo-40
 };

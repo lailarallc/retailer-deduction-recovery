@@ -45,13 +45,13 @@ export default function CausationTraceView({
           shipped, what the retailer received, what deduction was taken,
           whether a dispute was attempted, and the final outcome. Each step
           shows what actually happened and flags where things went wrong.
-          This is different from the explorer — the explorer shows one
+          This is different from the explorer: the explorer shows one
           deduction's six failure layers in parallel, while this view shows
           one order's life sequentially.
         </p>
         <p className="trace-context section-context">
           The explorer shows one deduction's six failure layers in parallel;
-          the trace shows the same order's story chronologically — what
+          the trace shows the same order's story chronologically: what
           happened, in what sequence, and where things broke down.
         </p>
         <div className="trace-empty section-empty">
@@ -85,7 +85,7 @@ export default function CausationTraceView({
               shipped, what the retailer received, what deduction was taken,
               whether a dispute was attempted, and the final outcome. Each step
               shows what actually happened and flags where things went wrong.
-              This is different from the explorer — the explorer shows one
+              This is different from the explorer: the explorer shows one
               deduction's six failure layers in parallel, while this view shows
               one order's life sequentially.
             </p>
@@ -130,7 +130,7 @@ export default function CausationTraceView({
         <div className="trace-empty section-empty">
           <p>
             No order, shipment, or pack records are linked to this
-            deduction — the causation chain cannot be reconstructed.
+            deduction. The causation chain cannot be reconstructed.
             Use <strong>← Prev</strong> or <strong>Next →</strong> to
             find a deduction with a traceable order.
           </p>
@@ -152,12 +152,12 @@ export default function CausationTraceView({
             shipped, what the retailer received, what deduction was taken,
             whether a dispute was attempted, and the final outcome. Each step
             shows what actually happened and flags where things went wrong.
-            This is different from the explorer — the explorer shows one
+            This is different from the explorer: the explorer shows one
             deduction's six failure layers in parallel, while this view shows
             one order's life sequentially.
           </p>
           <p className="trace-context section-context">
-            Following one order chronologically — what happened, in what
+            Following one order chronologically: what happened, in what
             sequence, and where things broke down. Trace{" "}
             <strong>{currentIdx + 1}</strong> of{" "}
             <strong>{formatCount(total)}</strong> in the current cohort.
@@ -250,7 +250,7 @@ function buildOrderChainEvents(d: Deduction): TimelineEvent[] {
       detail: (
         <>
           <strong>{partnerLabel(d.retailer, true)}</strong> issued PO{" "}
-          <strong>{displayPoNumber(d.order.po_number, d.retailer)}</strong> — {formatCount(d.order.total_units)}{" "}
+          <strong>{displayPoNumber(d.order.po_number, d.retailer)}</strong>: {formatCount(d.order.total_units)}{" "}
           units, {formatDollars(d.order.total_value)}.
         </>
       ),
@@ -274,7 +274,7 @@ function buildOrderChainEvents(d: Deduction): TimelineEvent[] {
     if (paperOnly) flags.push("paper evidence");
 
     events.push({
-      dateLabel: d.pack_record.pack_date ?? d.order?.requested_ship_date ?? "—",
+      dateLabel: d.pack_record.pack_date ?? d.order?.requested_ship_date ?? "n/a",
       step: "Pack & label",
       detail: (
         <>
@@ -289,7 +289,7 @@ function buildOrderChainEvents(d: Deduction): TimelineEvent[] {
             </>
           )}{" "}
           Verification:{" "}
-          {d.pack_record.pack_verification.replace(/_/g, " ")} —{" "}
+          {d.pack_record.pack_verification.replace(/_/g, " ")},{" "}
           {d.pack_record.evidence_format.replace(/_/g, " ")} evidence.
         </>
       ),
@@ -315,7 +315,7 @@ function buildOrderChainEvents(d: Deduction): TimelineEvent[] {
       step: "Shipped",
       detail: (
         <>
-          Tendered to <strong>{d.shipment.carrier}</strong> —{" "}
+          Tendered to <strong>{d.shipment.carrier}</strong>,{" "}
           {formatCount(d.shipment.units_shipped)} units
           {d.shipment.pallets_shipped != null && (
             <>, {formatCount(d.shipment.pallets_shipped)} pallets</>
@@ -368,8 +368,7 @@ function buildStandardEvents(d: Deduction): TimelineEvent[] {
         <strong>{formatDollars(d.amount)}</strong>
         {d.code ? (
           <>
-            {" "}
-            — code <strong>{d.code.code}</strong> ({d.code.name}).
+            , code <strong>{d.code.code}</strong> ({d.code.name}).
           </>
         ) : (
           "."
@@ -399,7 +398,7 @@ function buildStandardEvents(d: Deduction): TimelineEvent[] {
         detail: (
           <>
             Filed via{" "}
-            {d.dispute.filing_method?.replace(/_/g, " ") ?? "—"} with{" "}
+            {d.dispute.filing_method?.replace(/_/g, " ") ?? "n/a"} with{" "}
             <strong>{evidenceCount}</strong> item
             {evidenceCount === 1 ? "" : "s"} (
             {d.dispute.evidence_quality.replace(/_/g, " ")}).{" "}
@@ -459,7 +458,7 @@ function buildStandardEvents(d: Deduction): TimelineEvent[] {
       events.push({
         dateLabel: "(open)",
         step: "Outcome",
-        detail: <>Pending — no resolution from {partnerLabel(d.retailer)}.</>,
+        detail: <>Pending: no resolution from {partnerLabel(d.retailer)}.</>,
         severity: "neutral",
       });
     }
@@ -472,7 +471,7 @@ function buildStandardEvents(d: Deduction): TimelineEvent[] {
           {d.dispute_deadline ? (
             <>Deadline {d.dispute_deadline} passed without a filing. </>
           ) : (
-            <>No published dispute window — no clock pressure, no recovery. </>
+            <>No published dispute window: no clock pressure, no recovery. </>
           )}
           <strong>{formatDollars(d.amount)}</strong> written off.
         </>
@@ -518,8 +517,7 @@ function buildPostAuditEvents(d: Deduction): TimelineEvent[] {
         Post-audit deduction of <strong>{formatDollars(d.amount)}</strong>
         {d.code ? (
           <>
-            {" "}
-            — code <strong>{d.code.code}</strong>.
+            , code <strong>{d.code.code}</strong>.
           </>
         ) : (
           "."
@@ -539,7 +537,7 @@ function buildPostAuditEvents(d: Deduction): TimelineEvent[] {
       step: "Dispute attempt",
       detail: (
         <>
-          {d.dispute.filed_date ? "Filed" : "Opened but not filed"} —{" "}
+          {d.dispute.filed_date ? "Filed" : "Opened but not filed"}:{" "}
           {d.dispute.evidence_quality.replace(/_/g, " ")},{" "}
           {d.dispute.evidence?.length ?? 0} item
           {(d.dispute.evidence?.length ?? 0) === 1 ? "" : "s"}.

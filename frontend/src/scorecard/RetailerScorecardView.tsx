@@ -47,7 +47,7 @@ const RETAILER_PROFILE: Record<string, string> = {
   "DIST-UNFI":
     "Two parallel systems (Natural / Conventional); Excel-only dispute forms by email; deductions can pull directly from future invoices.",
   "DIST-KEHE":
-    "Distributor — pass-through audits from underlying retailers add complexity; granular per-incident compliance fines.",
+    "Distributor: pass-through audits from underlying retailers add complexity; granular per-incident compliance fines.",
 };
 
 type Sort = "net_loss" | "dollars" | "worst_recovery";
@@ -248,7 +248,7 @@ export default function RetailerScorecardView({
               <strong>
                 {formatPercent(winStats.wonOrPartial / winStats.filed)}
               </strong>{" "}
-              were won or partially recovered — but only{" "}
+              were won or partially recovered, but only{" "}
               <strong>
                 {formatPercent(winStats.wonOutright / winStats.filed)}
               </strong>{" "}
@@ -338,7 +338,7 @@ function ScorecardCard({
         />
         <Metric
           label="Top type"
-          value={s.topType ? s.topType.type.replace(/_/g, " ") : "—"}
+          value={s.topType ? s.topType.type.replace(/_/g, " ") : "n/a"}
           sub={s.topType ? formatPercent(s.topType.share) : ""}
         />
         <Metric

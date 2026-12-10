@@ -58,7 +58,7 @@ function inferRequirement(
       status: "have_paper",
       notes:
         submitted.notes ??
-        `Submitted as ${submitted.format ?? "paper"} — may not meet retailer standards`,
+        `Submitted as ${submitted.format ?? "paper"}, may not meet retailer standards`,
     };
   }
 
@@ -70,13 +70,13 @@ function inferRequirement(
           return {
             type: reqType,
             status: "inferable",
-            notes: `BOL ${d.shipment.bol_number} on file — digital record likely retrievable`,
+            notes: `BOL ${d.shipment.bol_number} on file, digital record likely retrievable`,
           };
         }
         return {
           type: reqType,
           status: "have_paper",
-          notes: `BOL ${d.shipment.bol_number} — paper file in office`,
+          notes: `BOL ${d.shipment.bol_number}, paper file in office`,
         };
       }
       return {
@@ -115,14 +115,14 @@ function inferRequirement(
         return {
           type: reqType,
           status: "have_digital",
-          notes: "Scannable label — barcode on file",
+          notes: "Scannable label, barcode on file",
         };
       }
       if (d.pack_record && !d.pack_record.label_scannable) {
         return {
           type: reqType,
           status: "missing",
-          notes: "Label not scannable — no compliant scan exists to show",
+          notes: "Label not scannable, no compliant scan exists to show",
         };
       }
       return {
@@ -135,7 +135,7 @@ function inferRequirement(
         return {
           type: reqType,
           status: "have_digital",
-          notes: "ASN sent on time — confirmation in EDI logs",
+          notes: "ASN sent on time, confirmation in EDI logs",
         };
       }
       if (d.shipment?.asn_sent && d.shipment.asn_sent_late) {
@@ -143,7 +143,7 @@ function inferRequirement(
           type: reqType,
           status: "have_paper",
           notes:
-            "ASN sent late — confirmation exists but timing won't satisfy retailer",
+            "ASN sent late, confirmation exists but timing won't satisfy retailer",
         };
       }
       return {
@@ -297,7 +297,7 @@ export default function DisputeBuilderView({
           winning dispute requires (signed proof of delivery, compliant label
           scan, pack verification log, photos) and what Cinderhaven actually
           has on file for that order (usually a handwritten note). Missing
-          items are flagged. This is a mock-up of the dispute package — what
+          items are flagged. This is a mock-up of the dispute package: what
           it would look like if Cinderhaven had the records, versus what
           they can actually submit today.
         </p>
@@ -328,7 +328,7 @@ export default function DisputeBuilderView({
         </div>
         <p className="builder-empty section-empty">
           {operationalCohort.length === 0 && cohort.length > 0
-            ? "Current cohort is slotting only — negotiated costs aren't disputable, so the builder has nothing to assemble."
+            ? "Current cohort is slotting only: negotiated costs aren't disputable, so the builder has nothing to assemble."
             : "No deductions match the current filter."}
         </p>
       </section>
@@ -353,7 +353,7 @@ export default function DisputeBuilderView({
             label scan, pack verification log, photos) and what Cinderhaven
             actually has on file for that order (usually a handwritten
             note). Missing items are flagged. This is a mock-up of the
-            dispute package — what it would look like if Cinderhaven had
+            dispute package: what it would look like if Cinderhaven had
             the records, versus what they can actually submit today.
           </p>
           <p className="builder-context section-context">
@@ -524,12 +524,12 @@ export default function DisputeBuilderView({
 
 function mockDetailFor(r: RequirementStatus): string {
   if (r.status === "have_digital")
-    return "Ready — attach from system at submission";
+    return "Ready: attach from system at submission";
   if (r.status === "have_paper")
-    return `Have it but ${r.notes.toLowerCase()} — needs scanning and clean-up`;
+    return `Have it but ${r.notes.toLowerCase()}. Needs scanning and clean-up`;
   if (r.status === "inferable")
-    return `Need to retrieve — ${r.notes.toLowerCase()}`;
-  return `Missing — ${r.notes.toLowerCase()}`;
+    return `Need to retrieve: ${r.notes.toLowerCase()}`;
+  return `Missing: ${r.notes.toLowerCase()}`;
 }
 
 function FilterTab({
