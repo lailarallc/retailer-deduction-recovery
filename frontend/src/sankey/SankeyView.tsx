@@ -33,10 +33,10 @@ const LAYER_COLORS = [
 const OUTCOME_GROUP: Record<string, string> = {
   "Never filed":        "never_filed",
   Lost:                 "losses",
-  "Lost — evidence":    "losses",
-  "Lost — no response": "losses",
-  "Lost — other":       "losses",
-  "Lost — deadline":    "losses",
+  "Lost: evidence":    "losses",
+  "Lost: no response": "losses",
+  "Lost: other":       "losses",
+  "Lost: deadline":    "losses",
   Abandoned:            "abandoned",
   Pending:              "pending",
   Won:                  "wins",
@@ -219,7 +219,7 @@ export default function SankeyView({ deductions, selection, onSelect }: Props) {
 
   return (
     <div className="sankey">
-      <h2>Deduction flow — type, readiness, outcome</h2>
+      <h2>Deduction flow: type, readiness, outcome</h2>
       <p className="section-description">
         Every deducted dollar flows left to right through three stages: what
         type it was, whether Cinderhaven could realistically dispute it, and
@@ -229,7 +229,7 @@ export default function SankeyView({ deductions, selection, onSelect }: Props) {
 
       {slottingStats.count > 0 && (
         <div className="sankey-slotting-callout">
-          {slottingStats.count} placement fees · {formatDollars(slottingStats.total)} · negotiated cost of access — not disputable
+          {slottingStats.count} placement fees · {formatDollars(slottingStats.total)} · negotiated cost of access, not disputable
         </div>
       )}
 

@@ -32,7 +32,7 @@ const EVIDENCE_LABEL: Record<EvidenceCategory, string> = {
 // in the data (RET-*/DIST-*). Anything not listed gets a generic note.
 const AUDIT_PROFILE: Record<string, string> = {
   "RET-WALMART":
-    "Third-party email-based audits, 12–24 month lookback, large dollar averages.",
+    "Third-party email-based audits, 12-24 month lookback, large dollar averages.",
   "RET-COSTCO":
     "Regular GFSI compliance audits; chargebacks deducted from future payments.",
   "DIST-UNFI": "Audit deductions can be pulled directly from future invoices.",
@@ -193,7 +193,7 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
         <p className="section-description">
           Large retailers periodically audit suppliers' past
           shipments. If labels, pack records, or documentation don't match
-          their specs, they can deduct money retroactively — even on orders
+          their specs, they can deduct money retroactively, even on orders
           that were originally accepted. This view looks at every open
           deduction in the current cohort, checks what evidence Cinderhaven
           has on file, and calculates the dollar exposure if a retailer
@@ -216,7 +216,7 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
           <p className="section-description">
             Large retailers periodically audit suppliers' past
             shipments. If labels, pack records, or documentation don't
-            match their specs, they can deduct money retroactively — even
+            match their specs, they can deduct money retroactively, even
             on orders that were originally accepted. This view looks at
             every open deduction in the current cohort, checks what
             evidence Cinderhaven has on file, and calculates the dollar
@@ -256,8 +256,7 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
           <span>
             <strong>Project with digital evidence</strong>
             <span className="muted">
-              {" "}
-              — recompute exposure assuming every record is digital and
+              : recompute exposure assuming every record is digital and
               timestamped (the recovery simulation's digital pack toggle).
             </span>
           </span>
@@ -269,7 +268,7 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
           <h3>Already happened</h3>
           <p className="audit-section-desc">
             Concrete examples in the current cohort. These post-audit claims
-            were taken — not projected, taken. Same evidence gaps drive the
+            were taken. Not projected, taken. Same evidence gaps drive the
             forward-looking number above.
           </p>
         </header>
@@ -300,7 +299,7 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
             {realizedSummary.topAuditor && (
               <p className="audit-realized-auditor">
                 Most aggressive auditor:{" "}
-                <strong>{realizedSummary.topAuditor.name}</strong> —{" "}
+                <strong>{realizedSummary.topAuditor.name}</strong>:{" "}
                 {formatDollars(realizedSummary.topAuditor.dollars)} clawed
                 back.
               </p>

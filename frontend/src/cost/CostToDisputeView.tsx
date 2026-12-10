@@ -189,7 +189,7 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
         <p className="section-description">
           Every deduction is scored by whether it's worth disputing. The
           calculation compares the deduction amount against the estimated
-          labor cost to gather evidence and file — factoring in how hard
+          labor cost to gather evidence and file, factoring in how hard
           the evidence is to find and the likelihood of winning based on
           evidence quality and the retailer's track record. Deductions sort
           into three buckets: worth fighting, borderline, and don't bother.
@@ -206,14 +206,14 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
         <p className="section-description">
           Every deduction is scored by whether it's worth disputing. The
           calculation compares the deduction amount against the estimated
-          labor cost to gather evidence and file — factoring in how hard
+          labor cost to gather evidence and file, factoring in how hard
           the evidence is to find and the likelihood of winning based on
           evidence quality and the retailer's track record. Deductions sort
           into three buckets: worth fighting, borderline, and don't bother.
           Use this to decide where limited staff time goes first.
         </p>
         <p className="cost-empty section-empty">
-          Nothing to triage — the cohort either holds only slotting
+          Nothing to triage: the cohort either holds only slotting
           (negotiated costs, not disputable) or every operational deduction
           is already resolved.
         </p>
@@ -229,7 +229,7 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
           <p className="section-description">
             Every deduction is scored by whether it's worth disputing. The
             calculation compares the deduction amount against the estimated
-            labor cost to gather evidence and file — factoring in how hard
+            labor cost to gather evidence and file, factoring in how hard
             the evidence is to find and the likelihood of winning based on
             evidence quality and the retailer's track record. Deductions
             sort into three buckets: worth fighting, borderline, and don't
@@ -237,8 +237,8 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
           </p>
           <p className="cost-context section-context">
             For each unresolved deduction, expected recovery (amount × win
-            probability) versus labor to assemble and file. Three buckets —
-            fight, marginal, write off — driven by current evidence quality
+            probability) versus labor to assemble and file. Three buckets
+            (fight, marginal, write off) driven by current evidence quality
             and the hourly rate you set. {formatCount(unresolved.length)}{" "}
             deductions in scope.
           </p>
@@ -270,7 +270,7 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
             onChange={() => setUseDigital((v) => !v)}
           />
           <span>
-            <strong>Project with digital evidence</strong> — what if every
+            <strong>Project with digital evidence</strong>: what if every
             deduction had digital_complete records? Recomputes the same
             triage assuming Cinderhaven had implemented digital pack
             verification.

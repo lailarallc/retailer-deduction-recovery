@@ -50,7 +50,7 @@ const TOGGLES: ToggleSpec[] = [
     key: "systematic_filing",
     title: "Systematic dispute filing",
     description:
-      "Disputes filed for every eligible deduction — not just when a lean team gets to it. Eliminates the silent write-off.",
+      "Disputes filed for every eligible deduction, not just when a lean team gets to it. Eliminates the silent write-off.",
   },
   {
     key: "deadline_tracking",
@@ -275,7 +275,7 @@ export default function RecoverySimulationView({ cohort }: Props) {
       <section className="sim section">
         <h2>Recovery simulation</h2>
         <p className="section-description">
-          Each toggle represents one specific fix — like switching to
+          Each toggle represents one specific fix, like switching to
           retailer-specific labels, adding digital pack verification, or
           hiring someone to file disputes on time. Turn a toggle on to see
           how the portfolio-wide numbers change: how many deductions would
@@ -287,7 +287,7 @@ export default function RecoverySimulationView({ cohort }: Props) {
         <p className="sim-empty section-empty">
           {cohort.length === 0
             ? "No deductions in the current cohort."
-            : "Current cohort is slotting only — negotiated costs aren't operational failures, so the simulation has nothing to model."}
+            : "Current cohort is slotting only: negotiated costs aren't operational failures, so the simulation has nothing to model."}
         </p>
       </section>
     );
@@ -299,7 +299,7 @@ export default function RecoverySimulationView({ cohort }: Props) {
         <div>
           <h2>Recovery simulation</h2>
           <p className="section-description">
-            Each toggle represents one specific fix — like switching to
+            Each toggle represents one specific fix, like switching to
             retailer-specific labels, adding digital pack verification, or
             hiring someone to file disputes on time. Turn a toggle on to see
             how the portfolio-wide numbers change: how many deductions would
@@ -310,7 +310,7 @@ export default function RecoverySimulationView({ cohort }: Props) {
           </p>
           <p className="sim-context section-context">
             Toggle the operational and administrative fixes Cinderhaven could
-            implement. Numbers update live — current outcomes on the left,
+            implement. Numbers update live: current outcomes on the left,
             projected on the right. Runs against the{" "}
             <strong>{formatCount(operationalCohort.length)}</strong> operational
             deductions in the cohort.
@@ -319,7 +319,7 @@ export default function RecoverySimulationView({ cohort }: Props) {
                 {" "}
                 <span className="muted">
                   {formatCount(slottingExcluded)} slotting deduction
-                  {slottingExcluded === 1 ? "" : "s"} excluded — negotiated
+                  {slottingExcluded === 1 ? "" : "s"} excluded: negotiated
                   costs aren't operational failures.
                 </span>
               </>
