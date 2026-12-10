@@ -395,6 +395,17 @@ tr:last-child td { border-bottom: 0; }
   transition: color 0.15s, border-color 0.15s;
 }
 
+/* Phone widths: four tabs at 16px padding ran about 20px wider than the
+   screen. Let each tab shrink and its label wrap instead. */
+@media (max-width: 640px) {
+  .chapter-tab {
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
 .chapter-tab:hover:not(.active) {
   color: var(--ink);
 }
