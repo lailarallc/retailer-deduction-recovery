@@ -31,7 +31,7 @@ demo: true
 # inclusive); annualization is x12/37.
 basis:
   window_months: 37
-  window_label: "Jan 2023 – Jan 2026"
+  window_label: "Jan 2023 to Jan 2026"
 
 # ── Column mapping ───────────────────────────────────────────────────────────
 # The demo ledger uses the canonical field names directly (identity mapping);
