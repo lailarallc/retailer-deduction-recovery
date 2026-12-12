@@ -897,3 +897,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **State:** PR #17 open, not merged; 77 frontend tests pass; CI client-mode, drift x2, golden, golden-js pass.
 
 **Next:** Owner merges PR #17. Open: README:20 "~42% to ~65%" basis for the 65% not checked; table rows under the 44px touch target; the shared frame header covers content when scrolling on mobile. Remove worktree `retailer-deduction-recovery-pb-hero` (frontend/node_modules is a link) after merge.
+
+## 2026-12-12 17:35
+
+**What changed:** Sankey fits its container at every width (PR #22, merged 8ce9eb8): list version below the SVG's 900px; copy says "flows from source to destination".
+
+**Why:** Owner rulings 2026-12-11 and 2026-12-12: a chart never scrolls sideways at any width; the design-system rule now says so (lailara-design-system#2, merged d595d8c).
+
+**State:** Live on Cloudflare Pages; live check passed at 375 and 1440, Ch1 to Ch4, and the Sankey fits at 700. PR #24 (tables stack when their container is too narrow; Ch3 no longer 698 at 641) is open, CI green, not merged.
+
+**Next:** Shawn reviews PR #24. Thresholds come from today's live data; the stacked CSS is duplicated in App.css and tables-fit.css.
+
+---
