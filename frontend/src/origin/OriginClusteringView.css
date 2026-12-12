@@ -156,3 +156,15 @@
   color: var(--ink-soft);
   font-style: italic;
 }
+
+/* Phone: the share bar sits beside its label in the stacked table row;
+   shorten it so label, bar and percent fit the line. */
+@media (max-width: 640px) {
+  .origin-share-row {
+    width: auto;
+  }
+
+  .origin-share-bar {
+    width: 60px;
+  }
+}

@@ -132,3 +132,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phone: the trace button wraps to its own line in .nav-row; drop the
+   desktop gap so it lines up with the buttons above. */
+@media (max-width: 640px) {
+  .explorer-trace-btn {
+    margin-left: 0;
+  }
+}

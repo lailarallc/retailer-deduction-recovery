@@ -15,6 +15,19 @@ const DAY_MS = 86_400_000;
 
 type Bucket = "critical" | "expiring" | "active" | "expired" | "no_deadline";
 
+// Column headers; also each cell's data-label in the stacked phone layout.
+const PRESSURE_COLS = {
+  id: "ID",
+  retailer: "Retailer",
+  type: "Type",
+  evidence: "Evidence",
+  amount: "Amount",
+  deadline: "Deadline",
+  days: "Days",
+} as const;
+
+const CROSSTAB_TOTAL_LABEL = "Total";
+
 function isUnfiled(d: Deduction): boolean {
   return !d.dispute || !d.dispute.filed_date;
 }
@@ -207,44 +220,46 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
             records. Even filing on time wins very few of these.
           </p>
         </header>
-        <table className="pressure-crosstab-table data-table">
-          <thead>
-            <tr>
-              <th>Bucket</th>
-              <th className="num">{EVIDENCE_LABEL.digital}</th>
-              <th className="num">{EVIDENCE_LABEL.paper}</th>
-              <th className="num">{EVIDENCE_LABEL.missing}</th>
-              <th className="num">Total</th>
+        <table role="table" className="pressure-crosstab-table data-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">Bucket</th>
+              <th role="columnheader" className="num">{EVIDENCE_LABEL.digital}</th>
+              <th role="columnheader" className="num">{EVIDENCE_LABEL.paper}</th>
+              <th role="columnheader" className="num">{EVIDENCE_LABEL.missing}</th>
+              <th role="columnheader" className="num">{CROSSTAB_TOTAL_LABEL}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {BUCKET_ORDER.map((b) => {
               const row = crossTab[b];
               const total = row.digital + row.paper + row.missing;
               if (total === 0) return null;
               const isUrgent = b === "critical" || b === "expiring";
               return (
-                <tr key={b} className={`bucket-row bucket-${b}`}>
-                  <td className="bucket-name">
+                <tr role="row" key={b} className={`bucket-row bucket-${b}`}>
+                  <td role="cell" className="bucket-name">
                     {BUCKET_LABEL[b]}{" "}
                     <span className="muted">({BUCKET_RANGE[b]})</span>
                   </td>
-                  <td className="num">{formatDollars(row.digital)}</td>
-                  <td
+                  <td role="cell" data-label={EVIDENCE_LABEL.digital} className="num">{formatDollars(row.digital)}</td>
+                  <td role="cell"
+                    data-label={EVIDENCE_LABEL.paper}
                     className={`num ${
                       isUrgent && row.paper > 0 ? "compounding" : ""
                     }`}
                   >
                     {formatDollars(row.paper)}
                   </td>
-                  <td
+                  <td role="cell"
+                    data-label={EVIDENCE_LABEL.missing}
                     className={`num ${
                       isUrgent && row.missing > 0 ? "compounding" : ""
                     }`}
                   >
                     {formatDollars(row.missing)}
                   </td>
-                  <td className="num">
+                  <td role="cell" data-label={CROSSTAB_TOTAL_LABEL} className="num">
                     <strong>{formatDollars(total)}</strong>
                   </td>
                 </tr>
@@ -270,36 +285,36 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
           </span>
         </header>
         <div className="pressure-table-scroll table-scroll">
-          <table className="pressure-table data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Retailer</th>
-                <th>Type</th>
-                <th>Evidence</th>
-                <th className="num">Amount</th>
-                <th className="num">Deadline</th>
-                <th className="num">Days</th>
-                <th></th>
+          <table role="table" className="pressure-table data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">{PRESSURE_COLS.id}</th>
+                <th role="columnheader">{PRESSURE_COLS.retailer}</th>
+                <th role="columnheader">{PRESSURE_COLS.type}</th>
+                <th role="columnheader">{PRESSURE_COLS.evidence}</th>
+                <th role="columnheader" className="num">{PRESSURE_COLS.amount}</th>
+                <th role="columnheader" className="num">{PRESSURE_COLS.deadline}</th>
+                <th role="columnheader" className="num">{PRESSURE_COLS.days}</th>
+                <th role="columnheader"></th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {list.slice(0, 25).map(({ d, bucket, evidence, days }) => (
-                <tr key={d.deduction_id} className={`row-${bucket}`}>
-                  <td className="pressure-id">{d.deduction_id}</td>
-                  <td>{partnerLabel(d.retailer, true)}</td>
-                  <td>{d.deduction_type.replace(/_/g, " ")}</td>
-                  <td>{EVIDENCE_LABEL[evidence]}</td>
-                  <td className="num">{formatDollars(d.amount)}</td>
-                  <td className="num">{d.dispute_deadline ?? "n/a"}</td>
-                  <td className={`num pressure-days pressure-days-${bucket}`}>
+                <tr role="row" key={d.deduction_id} className={`row-${bucket}`}>
+                  <td role="cell" className="pressure-id">{d.deduction_id}</td>
+                  <td role="cell" data-label={PRESSURE_COLS.retailer}>{partnerLabel(d.retailer, true)}</td>
+                  <td role="cell" data-label={PRESSURE_COLS.type}>{d.deduction_type.replace(/_/g, " ")}</td>
+                  <td role="cell" data-label={PRESSURE_COLS.evidence}>{EVIDENCE_LABEL[evidence]}</td>
+                  <td role="cell" data-label={PRESSURE_COLS.amount} className="num">{formatDollars(d.amount)}</td>
+                  <td role="cell" data-label={PRESSURE_COLS.deadline} className="num">{d.dispute_deadline ?? "n/a"}</td>
+                  <td role="cell" data-label={PRESSURE_COLS.days} className={`num pressure-days pressure-days-${bucket}`}>
                     {days === null
                       ? "n/a"
                       : days < 0
                       ? `${-days}d ago`
                       : `${days}d`}
                   </td>
-                  <td>
+                  <td role="cell">
                     <button
                       className="pressure-trace-btn trace-btn"
                       onClick={() => onTrace(d.deduction_id)}
@@ -310,8 +325,8 @@ export default function TimelinePressureView({ cohort, onTrace }: Props) {
                 </tr>
               ))}
               {list.length === 0 && (
-                <tr>
-                  <td colSpan={8} className="empty">
+                <tr role="row">
+                  <td role="cell" colSpan={8} className="empty">
                     No deductions in this bucket.
                   </td>
                 </tr>
