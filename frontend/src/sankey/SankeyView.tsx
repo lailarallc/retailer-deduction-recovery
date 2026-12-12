@@ -221,7 +221,7 @@ export default function SankeyView({ deductions, selection, onSelect }: Props) {
     <div className="sankey">
       <h2>Deduction flow: type, readiness, outcome</h2>
       <p className="section-description">
-        Every deducted dollar flows left to right through three stages: what
+        Every deducted dollar flows from source to destination through three stages: what
         type it was, whether Cinderhaven could realistically dispute it, and
         what happened. Band width is proportional to dollars. Click any node
         or band to isolate that path; click again to reset.
@@ -352,7 +352,8 @@ export default function SankeyView({ deductions, selection, onSelect }: Props) {
         </g>
       </svg>
 
-      {/* Phone version (shown at 640px and below instead of the SVG): the
+      {/* List version (shown instead of the SVG when .sankey is narrower than
+          the SVG's 900px, see SankeyView.css): the
           same nodes and bands as a stacked list, one stage per block, so
           nothing scrolls sideways and every flow keeps its dollar value. */}
       <div className="sankey-phone">

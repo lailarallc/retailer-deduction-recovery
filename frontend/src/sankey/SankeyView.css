@@ -2,7 +2,10 @@
   margin-top: 36px;
   border-top: 1px solid var(--rule);
   padding: 8px 0 32px;
-  overflow-x: auto;
+  /* The SVG needs 900px; narrower containers get the list below instead,
+     so the chart fits its container at every width (owner ruling,
+     2026-12-12). */
+  container-type: inline-size;
 }
 
 .sankey h2 {
@@ -75,17 +78,15 @@
   margin-bottom: 12px;
 }
 
-/* Phone version: hidden above 640px, where the SVG Sankey is unchanged. */
+/* List version: hidden when the container is 900px or wider, where the SVG
+   Sankey is unchanged. */
 .sankey-phone {
   display: none;
 }
 
-@media (max-width: 640px) {
-  /* Chart rule: a chart never scrolls sideways at 640px and below. */
-  .sankey {
-    overflow-x: visible;
-  }
-
+/* Chart rule: a chart never scrolls sideways at any width (owner rulings,
+   2026-12-11 and 2026-12-12). Below the SVG's 900px the list replaces it. */
+@container (max-width: 899.98px) {
   .sankey-svg {
     display: none;
     min-width: 0;
