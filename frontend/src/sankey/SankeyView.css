@@ -2,7 +2,10 @@
   margin-top: 36px;
   border-top: 1px solid var(--rule);
   padding: 8px 0 32px;
-  overflow-x: auto;
+  /* The SVG needs 900px; narrower containers get the list below instead,
+     so the chart fits its container at every width (owner ruling,
+     2026-12-12). */
+  container-type: inline-size;
 }
 
 .sankey h2 {
@@ -73,4 +76,105 @@
   border-radius: 2px;
   padding: 12px 16px;
   margin-bottom: 12px;
+}
+
+/* List version: hidden when the container is 900px or wider, where the SVG
+   Sankey is unchanged. */
+.sankey-phone {
+  display: none;
+}
+
+/* Chart rule: a chart never scrolls sideways at any width (owner rulings,
+   2026-12-11 and 2026-12-12). Below the SVG's 900px the list replaces it. */
+@container (max-width: 899.98px) {
+  .sankey-svg {
+    display: none;
+    min-width: 0;
+  }
+
+  .sankey-phone {
+    display: block;
+  }
+
+  .sankey-phone-stage {
+    margin-top: 16px;
+  }
+
+  .sankey-phone-stage-title {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+
+  .sankey-phone-group {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    margin-bottom: 8px;
+  }
+
+  .sankey-phone-group.is-dim,
+  .sankey-phone-flows li.is-dim {
+    opacity: 0.35;
+  }
+
+  .sankey-phone-node,
+  .sankey-phone-flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    font: inherit;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .sankey-phone-node {
+    font-weight: 700;
+  }
+
+  .sankey-phone-node.is-selected,
+  .sankey-phone-flow.is-selected {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+
+  .sankey-phone-swatch {
+    flex: none;
+    width: 12px;
+    height: 12px;
+  }
+
+  .sankey-phone-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sankey-phone-value {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sankey-phone-flows {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 4px 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sankey-phone-flow {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
 }
