@@ -127,6 +127,22 @@ Prioritize based on friend feedback. Don't do preemptively.
       eliminate duplicate clustersFor() call, use pre-computed
       highlightedNodeSet for O(1) node highlight.
 
+### Later: re-check table switch widths after the next data re-export
+
+Logged 2026-12-12 (Shawn: a later job, not now).
+
+- [ ] After the next `scripts/20_export_json.py` re-export, re-measure
+      every table that `frontend/src/tables-fit.css` covers. Each table
+      switches to stacked rows at its min-content width on the
+      2026-12-12 data plus ~40px; longer cell values can push a table
+      past that.
+      - At 1440px, with stacking off, read each table's `scrollWidth`.
+      - Raise any breakpoint that is now within 40px of it.
+      - Then check every chapter at 641, 700, 900 and 1024: no table
+        scrolls sideways.
+      Open question for Shawn when this comes up: keep this as a
+      manual step, or add an automated check.
+
 ---
 
 ## Decomposition: Narrative chapter restructure
