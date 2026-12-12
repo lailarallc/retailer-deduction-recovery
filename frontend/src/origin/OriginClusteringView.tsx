@@ -33,6 +33,25 @@ interface DimensionSummary {
   totalDollars: number;
 }
 
+// Column headers; also each cell's data-label in the stacked phone layout.
+const SUMMARY_COLS = {
+  dimension: "Dimension",
+  topCluster: "Top cluster",
+  topShare: "Top share",
+  clusters: "Clusters",
+} as const;
+
+// Column headers; also each cell's data-label in the stacked phone layout.
+const CLUSTER_COLS = {
+  cluster: "Cluster",
+  deductions: "Deductions",
+  dollars: "Dollars",
+  share: "Share",
+  topType: "Top type",
+  topRetailer: "Top retailer",
+  recovery: "Recovery",
+} as const;
+
 function clustersFor(
   cohort: Deduction[],
   dimensionId: string
@@ -223,29 +242,29 @@ export default function OriginClusteringView({
           </p>
         </header>
         <div className="origin-table-scroll table-scroll">
-          <table className="origin-summary-table data-table">
-          <thead>
-            <tr>
-              <th>Dimension</th>
-              <th>Top cluster</th>
-              <th className="num">Top share</th>
-              <th className="num">Clusters</th>
-              <th></th>
+          <table role="table" className="origin-summary-table data-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">{SUMMARY_COLS.dimension}</th>
+              <th role="columnheader">{SUMMARY_COLS.topCluster}</th>
+              <th role="columnheader" className="num">{SUMMARY_COLS.topShare}</th>
+              <th role="columnheader" className="num">{SUMMARY_COLS.clusters}</th>
+              <th role="columnheader"></th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {summaries.map((s) => (
-              <tr
+              <tr role="row"
                 key={s.id}
                 className={activeDimension === s.id ? "active" : ""}
               >
-                <td>
+                <td role="cell">
                   <strong>{s.label}</strong>
                 </td>
-                <td className="origin-top-name">
+                <td role="cell" data-label={SUMMARY_COLS.topCluster} className="origin-top-name">
                   {s.topName.replace(/_/g, " ")}
                 </td>
-                <td className="num">
+                <td role="cell" data-label={SUMMARY_COLS.topShare} className="num">
                   <div className="origin-share-row">
                     <span className="origin-share-bar">
                       <span
@@ -258,8 +277,8 @@ export default function OriginClusteringView({
                     </span>
                   </div>
                 </td>
-                <td className="num">{formatCount(s.clusterCount)}</td>
-                <td>
+                <td role="cell" data-label={SUMMARY_COLS.clusters} className="num">{formatCount(s.clusterCount)}</td>
+                <td role="cell">
                   <button
                     className="origin-drill-btn"
                     onClick={() => setActiveDimension(s.id)}
@@ -300,36 +319,36 @@ export default function OriginClusteringView({
           ))}
         </div>
         <div className="origin-table-scroll table-scroll">
-          <table className="origin-cluster-table data-table">
-          <thead>
-            <tr>
-              <th>Cluster</th>
-              <th className="num">Deductions</th>
-              <th className="num">Dollars</th>
-              <th className="num">Share</th>
-              <th>Top type</th>
-              <th>Top retailer</th>
-              <th className="num">Recovery</th>
-              <th></th>
-              <th></th>
+          <table role="table" className="origin-cluster-table data-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">{CLUSTER_COLS.cluster}</th>
+              <th role="columnheader" className="num">{CLUSTER_COLS.deductions}</th>
+              <th role="columnheader" className="num">{CLUSTER_COLS.dollars}</th>
+              <th role="columnheader" className="num">{CLUSTER_COLS.share}</th>
+              <th role="columnheader">{CLUSTER_COLS.topType}</th>
+              <th role="columnheader">{CLUSTER_COLS.topRetailer}</th>
+              <th role="columnheader" className="num">{CLUSTER_COLS.recovery}</th>
+              <th role="columnheader"></th>
+              <th role="columnheader"></th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {activeClusters.map((c) => {
               const isActive =
                 activeCluster?.dimension === c.dimension &&
                 activeCluster.value === c.value;
               const share = activeClusterTotal ? c.dollars / activeClusterTotal : 0;
               return (
-                <tr key={c.value} className={isActive ? "active" : ""}>
-                  <td className="origin-cluster-name">
+                <tr role="row" key={c.value} className={isActive ? "active" : ""}>
+                  <td role="cell" className="origin-cluster-name">
                     {c.value.replace(/_/g, " ")}
                   </td>
-                  <td className="num">{formatCount(c.count)}</td>
-                  <td className="num">
+                  <td role="cell" data-label={CLUSTER_COLS.deductions} className="num">{formatCount(c.count)}</td>
+                  <td role="cell" data-label={CLUSTER_COLS.dollars} className="num">
                     <strong>{formatDollars(c.dollars)}</strong>
                   </td>
-                  <td className="num">
+                  <td role="cell" data-label={CLUSTER_COLS.share} className="num">
                     <div className="origin-share-row">
                       <span className="origin-share-bar">
                         <span
@@ -342,7 +361,7 @@ export default function OriginClusteringView({
                       </span>
                     </div>
                   </td>
-                  <td>
+                  <td role="cell" data-label={CLUSTER_COLS.topType}>
                     {c.topType ? (
                       <>
                         {c.topType.type.replace(/_/g, " ")}{" "}
@@ -354,7 +373,7 @@ export default function OriginClusteringView({
                       <span className="muted">n/a</span>
                     )}
                   </td>
-                  <td>
+                  <td role="cell" data-label={CLUSTER_COLS.topRetailer}>
                     {c.topRetailer ? (
                       <>
                         {partnerLabel(c.topRetailer.name, true)}{" "}
@@ -366,8 +385,8 @@ export default function OriginClusteringView({
                       <span className="muted">n/a</span>
                     )}
                   </td>
-                  <td className="num">{formatPercent(c.recoveryRate)}</td>
-                  <td>
+                  <td role="cell" data-label={CLUSTER_COLS.recovery} className="num">{formatPercent(c.recoveryRate)}</td>
+                  <td role="cell">
                     <button
                       className="origin-filter-btn"
                       onClick={() =>
@@ -380,7 +399,7 @@ export default function OriginClusteringView({
                       {isActive ? "× Clear" : "Filter →"}
                     </button>
                   </td>
-                  <td>
+                  <td role="cell">
                     {c.topDeductionId && (
                       <button
                         className="origin-trace-btn trace-btn"

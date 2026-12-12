@@ -20,6 +20,13 @@ interface Props {
 type Readiness = "ready" | "needs_work" | "not_disputable";
 type Filter = "all" | Readiness;
 
+// Column headers; also each cell's data-label in the stacked phone layout.
+const REQ_COLS = {
+  required: "Required",
+  have: "What Cinderhaven has",
+  status: "Status",
+} as const;
+
 const READINESS_LABEL: Record<Readiness, string> = {
   ready: "Ready to file",
   needs_work: "Needs evidence work",
@@ -442,20 +449,20 @@ export default function DisputeBuilderView({
               with no published bar to clear.
             </p>
           ) : (
-            <table className="builder-reqs data-table">
-              <thead>
-                <tr>
-                  <th>Required</th>
-                  <th>What Cinderhaven has</th>
-                  <th>Status</th>
+            <table role="table" className="builder-reqs data-table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader">{REQ_COLS.required}</th>
+                  <th role="columnheader">{REQ_COLS.have}</th>
+                  <th role="columnheader">{REQ_COLS.status}</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {item.reqs.map((r) => (
-                  <tr key={r.type} className={`req-row status-${r.status}`}>
-                    <td className="req-type">{r.type.replace(/_/g, " ")}</td>
-                    <td className="req-notes">{r.notes}</td>
-                    <td className="req-status">
+                  <tr role="row" key={r.type} className={`req-row status-${r.status}`}>
+                    <td role="cell" className="req-type">{r.type.replace(/_/g, " ")}</td>
+                    <td role="cell" data-label={REQ_COLS.have} className="req-notes">{r.notes}</td>
+                    <td role="cell" data-label={REQ_COLS.status} className="req-status">
                       <span className={`req-marker status-${r.status}`}>
                         {statusMarker(r.status)}
                       </span>{" "}

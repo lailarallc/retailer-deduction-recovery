@@ -525,11 +525,84 @@ tr:last-child td { border-bottom: 0; }
   overflow-x: auto;
 }
 
+/* Phone: every data table stacks each row as a labeled block
+   (DS Tables > Mobile, <=640px). No sideways scroll wrapper. The cell that
+   names the row carries no data-label and reads as the block's first line. */
+@media (max-width: 640px) {
+  .table-scroll {
+    overflow-x: visible;
+  }
+
+  table.data-table,
+  table.data-table tbody,
+  table.data-table tr,
+  table.data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  table.data-table colgroup {
+    display: none;
+  }
+
+  table.data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  table.data-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  table.data-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+
+  table.data-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  table.data-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+
+  table.data-table td:empty {
+    display: none;
+  }
+}
+
 /* ─── Shared button styles ─── */
 
 .nav-row {
   display: flex;
   gap: 8px;
+}
+
+/* Phone: wrap the button row instead of running past the right edge. */
+@media (max-width: 640px) {
+  .nav-row {
+    flex-wrap: wrap;
+  }
 }
 
 .nav-btn {

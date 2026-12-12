@@ -26,6 +26,18 @@ interface SortState {
   desc: boolean;
 }
 
+// Column headers; also each cell's data-label in the stacked phone layout.
+const COHORT_COLS = {
+  id: "ID",
+  date: "Date",
+  retailer: "Retailer",
+  type: "Type",
+  amount: "Amount",
+  readiness: "Readiness",
+  outcome: "Outcome",
+  retrieval: "Retrieval hrs",
+} as const;
+
 const PAGE_SIZE = 25;
 
 function retrievalHours(d: Deduction): number | null {
@@ -105,7 +117,7 @@ export default function CohortTableView({ cohort, onSelectDeduction, activeDeduc
       </p>
 
       <div className="cohort-table-wrap table-scroll">
-        <table className="cohort-table data-table">
+        <table role="table" className="cohort-table data-table">
           <colgroup>
             <col className="col-id" />
             <col className="col-date" />
@@ -116,49 +128,49 @@ export default function CohortTableView({ cohort, onSelectDeduction, activeDeduc
             <col className="col-outcome" />
             <col className="col-retrieval" />
           </colgroup>
-          <thead>
-            <tr>
+          <thead role="rowgroup">
+            <tr role="row">
               <th tabIndex={0} role="columnheader" aria-sort={ariaSort("deduction_id")} onClick={() => toggleSort("deduction_id")} onKeyDown={(e) => handleSortKey(e, "deduction_id")}>
-                ID{sortIndicator("deduction_id")}
+                {COHORT_COLS.id}{sortIndicator("deduction_id")}
               </th>
               <th tabIndex={0} role="columnheader" aria-sort={ariaSort("date")} onClick={() => toggleSort("date")} onKeyDown={(e) => handleSortKey(e, "date")}>
-                Date{sortIndicator("date")}
+                {COHORT_COLS.date}{sortIndicator("date")}
               </th>
               <th tabIndex={0} role="columnheader" aria-sort={ariaSort("retailer")} onClick={() => toggleSort("retailer")} onKeyDown={(e) => handleSortKey(e, "retailer")}>
-                Retailer{sortIndicator("retailer")}
+                {COHORT_COLS.retailer}{sortIndicator("retailer")}
               </th>
               <th tabIndex={0} role="columnheader" aria-sort={ariaSort("type")} onClick={() => toggleSort("type")} onKeyDown={(e) => handleSortKey(e, "type")}>
-                Type{sortIndicator("type")}
+                {COHORT_COLS.type}{sortIndicator("type")}
               </th>
               <th className="num" tabIndex={0} role="columnheader" aria-sort={ariaSort("amount")} onClick={() => toggleSort("amount")} onKeyDown={(e) => handleSortKey(e, "amount")}>
-                Amount{sortIndicator("amount")}
+                {COHORT_COLS.amount}{sortIndicator("amount")}
               </th>
               <th tabIndex={0} role="columnheader" aria-sort={ariaSort("readiness")} onClick={() => toggleSort("readiness")} onKeyDown={(e) => handleSortKey(e, "readiness")}>
-                Readiness{sortIndicator("readiness")}
+                {COHORT_COLS.readiness}{sortIndicator("readiness")}
               </th>
               <th tabIndex={0} role="columnheader" aria-sort={ariaSort("outcome")} onClick={() => toggleSort("outcome")} onKeyDown={(e) => handleSortKey(e, "outcome")}>
-                Outcome{sortIndicator("outcome")}
+                {COHORT_COLS.outcome}{sortIndicator("outcome")}
               </th>
               <th className="num" tabIndex={0} role="columnheader" aria-sort={ariaSort("retrieval_hours")} onClick={() => toggleSort("retrieval_hours")} onKeyDown={(e) => handleSortKey(e, "retrieval_hours")}>
-                Retrieval hrs{sortIndicator("retrieval_hours")}
+                {COHORT_COLS.retrieval}{sortIndicator("retrieval_hours")}
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {pageRows.map((d) => (
-              <tr
+              <tr role="row"
                 key={d.deduction_id}
                 onClick={() => onSelectDeduction(d.deduction_id)}
                 className={d.deduction_id === activeDeductionId ? "active-row" : ""}
               >
-                <td className="mono">{d.deduction_id.slice(0, 8)}</td>
-                <td>{d.deduction_date}</td>
-                <td>{partnerLabel(d.retailer, true)}</td>
-                <td>{TYPE_LABELS[d.deduction_type] || d.deduction_type}</td>
-                <td className="num">{formatDollars(d.amount)}</td>
-                <td>{disputeReadinessFor(d)}</td>
-                <td>{outcomeLabel(d)}</td>
-                <td className="num">
+                <td role="cell" className="mono">{d.deduction_id.slice(0, 8)}</td>
+                <td role="cell" data-label={COHORT_COLS.date}>{d.deduction_date}</td>
+                <td role="cell" data-label={COHORT_COLS.retailer}>{partnerLabel(d.retailer, true)}</td>
+                <td role="cell" data-label={COHORT_COLS.type}>{TYPE_LABELS[d.deduction_type] || d.deduction_type}</td>
+                <td role="cell" data-label={COHORT_COLS.amount} className="num">{formatDollars(d.amount)}</td>
+                <td role="cell" data-label={COHORT_COLS.readiness}>{disputeReadinessFor(d)}</td>
+                <td role="cell" data-label={COHORT_COLS.outcome}>{outcomeLabel(d)}</td>
+                <td role="cell" data-label={COHORT_COLS.retrieval} className="num">
                   {retrievalHours(d) != null
                     ? retrievalHours(d)!.toFixed(1)
                     : "n/a"}
