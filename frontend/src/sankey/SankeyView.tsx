@@ -351,6 +351,87 @@ export default function SankeyView({ deductions, selection, onSelect }: Props) {
           })}
         </g>
       </svg>
+
+      {/* Phone version (shown at 640px and below instead of the SVG): the
+          same nodes and bands as a stacked list, one stage per block, so
+          nothing scrolls sideways and every flow keeps its dollar value. */}
+      <div className="sankey-phone">
+        {[0, 1, 2].map((layer) => {
+          const sources = (layout.nodes as any[])
+            .filter((n) => n.layer === layer)
+            .sort((a, b) => a.y0 - b.y0);
+          return (
+            <section key={layer} className="sankey-phone-stage">
+              <h3 className="sankey-phone-stage-title">
+                {layer < LAYER_TITLES.length - 1
+                  ? `${LAYER_TITLES[layer]} → ${LAYER_TITLES[layer + 1]}`
+                  : LAYER_TITLES[layer]}
+              </h3>
+              {sources.map((node) => {
+                const nodeDim =
+                  highlightNodes !== null && !highlightNodes.has(node.id);
+                const isSelected =
+                  selection?.kind === "node" && selection.nodeId === node.id;
+                return (
+                  <div
+                    key={node.id}
+                    className={"sankey-phone-group" + (nodeDim ? " is-dim" : "")}
+                  >
+                    <button
+                      type="button"
+                      className={"sankey-phone-node" + (isSelected ? " is-selected" : "")}
+                      aria-pressed={isSelected}
+                      onClick={() => toggleNode(node.id)}
+                    >
+                      <span
+                        className="sankey-phone-swatch"
+                        style={{ background: nodeColor(node) }}
+                        aria-hidden="true"
+                      />
+                      <span className="sankey-phone-label">{node.label}</span>
+                      <span className="sankey-phone-value">
+                        {formatDollars(node.value || 0)}
+                      </span>
+                    </button>
+                    {node.sourceLinks.length > 0 && (
+                    <ul className="sankey-phone-flows">
+                      {[...node.sourceLinks]
+                        .sort((a: any, b: any) => a.target.y0 - b.target.y0)
+                        .map((link: any) => {
+                          const linkKey = `${link.source.id}>>${link.target.id}`;
+                          const linkDim =
+                            highlightLinks !== null && !highlightLinks.has(linkKey);
+                          const linkSelected =
+                            selection?.kind === "link" &&
+                            selection.source === link.source.id &&
+                            selection.target === link.target.id;
+                          return (
+                            <li key={linkKey} className={linkDim ? "is-dim" : undefined}>
+                              <button
+                                type="button"
+                                className={"sankey-phone-flow" + (linkSelected ? " is-selected" : "")}
+                                aria-pressed={linkSelected}
+                                onClick={() => toggleLink(link.source.id, link.target.id)}
+                              >
+                                <span className="sankey-phone-label">
+                                  → {link.target.label}
+                                </span>
+                                <span className="sankey-phone-value">
+                                  {formatDollars(link.value)}
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                    </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
