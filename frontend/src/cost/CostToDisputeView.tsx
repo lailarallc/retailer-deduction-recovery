@@ -20,6 +20,18 @@ const HOURS_BY_QUALITY: Record<string, number> = {
   none: 0,
 };
 
+// Column headers; also each cell's data-label in the stacked phone layout.
+const COST_COLS = {
+  id: "ID",
+  retailer: "Retailer",
+  type: "Type",
+  evidence: "Evidence",
+  amount: "Amount",
+  winPct: "Win %",
+  labor: "Labor",
+  ev: "Expected EV",
+} as const;
+
 const FIGHT_THRESHOLD = 25; // EV > $25 → fight
 const WRITEOFF_THRESHOLD = -25; // EV < -$25 → write off
 
@@ -358,42 +370,42 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
           </span>
         </header>
         <div className="cost-table-scroll table-scroll">
-          <table className="cost-table data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Retailer</th>
-                <th>Type</th>
-                <th>Evidence</th>
-                <th className="num">Amount</th>
-                <th className="num">Win %</th>
-                <th className="num">Labor</th>
-                <th className="num">Expected EV</th>
-                {onTrace && <th></th>}
+          <table role="table" className="cost-table data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">{COST_COLS.id}</th>
+                <th role="columnheader">{COST_COLS.retailer}</th>
+                <th role="columnheader">{COST_COLS.type}</th>
+                <th role="columnheader">{COST_COLS.evidence}</th>
+                <th role="columnheader" className="num">{COST_COLS.amount}</th>
+                <th role="columnheader" className="num">{COST_COLS.winPct}</th>
+                <th role="columnheader" className="num">{COST_COLS.labor}</th>
+                <th role="columnheader" className="num">{COST_COLS.ev}</th>
+                {onTrace && <th role="columnheader"></th>}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {items.slice(0, 25).map(({ d, p }) => (
-                <tr key={d.deduction_id}>
-                  <td className="cost-id">{d.deduction_id}</td>
-                  <td>{partnerLabel(d.retailer, true)}</td>
-                  <td>{d.deduction_type.replace(/_/g, " ")}</td>
-                  <td>
+                <tr role="row" key={d.deduction_id}>
+                  <td role="cell" className="cost-id">{d.deduction_id}</td>
+                  <td role="cell" data-label={COST_COLS.retailer}>{partnerLabel(d.retailer, true)}</td>
+                  <td role="cell" data-label={COST_COLS.type}>{d.deduction_type.replace(/_/g, " ")}</td>
+                  <td role="cell" data-label={COST_COLS.evidence}>
                     {p.evidenceQuality.replace(/_/g, " ")}
                     {p.pastDeadline && (
                       <span className="cost-deadline-flag"> · past deadline</span>
                     )}
                   </td>
-                  <td className="num">{formatDollars(d.amount)}</td>
-                  <td className="num">{formatPercent(p.winProb)}</td>
-                  <td className="num">
+                  <td role="cell" data-label={COST_COLS.amount} className="num">{formatDollars(d.amount)}</td>
+                  <td role="cell" data-label={COST_COLS.winPct} className="num">{formatPercent(p.winProb)}</td>
+                  <td role="cell" data-label={COST_COLS.labor} className="num">
                     {`${p.laborHours.toFixed(1)} hr`}
                   </td>
-                  <td className={`num cost-ev cost-ev-${p.bucket}`}>
+                  <td role="cell" data-label={COST_COLS.ev} className={`num cost-ev cost-ev-${p.bucket}`}>
                     {formatDollars(p.ev)}
                   </td>
                   {onTrace && (
-                    <td>
+                    <td role="cell">
                       <button
                         className="cost-trace-btn trace-btn"
                         onClick={() => onTrace(d.deduction_id)}
@@ -405,8 +417,8 @@ export default function CostToDisputeView({ cohort, onTrace }: Props) {
                 </tr>
               ))}
               {items.length === 0 && (
-                <tr>
-                  <td colSpan={onTrace ? 9 : 8} className="empty">
+                <tr role="row">
+                  <td role="cell" colSpan={onTrace ? 9 : 8} className="empty">
                     No deductions in this bucket.
                   </td>
                 </tr>

@@ -58,6 +58,35 @@ interface EvidenceRow {
   exposure: number;
 }
 
+// Column headers; also each cell's data-label in the stacked phone layout.
+const REALIZED_COLS = {
+  id: "ID",
+  retailer: "Retailer",
+  auditor: "Auditor",
+  period: "Period",
+  lookback: "Lookback",
+  amount: "Amount",
+} as const;
+
+// Column headers; also each cell's data-label in the stacked phone layout.
+const RETAILER_COLS = {
+  retailer: "Retailer",
+  cohort: "Cohort $",
+  exposure: "Exposure $",
+  exposurePct: "Exposure %",
+  realized: "Realized claims",
+  profile: "Audit profile",
+} as const;
+
+// Column headers; also each cell's data-label in the stacked phone layout.
+const EVIDENCE_COLS = {
+  evidence: "Evidence",
+  count: "Count",
+  cohort: "Cohort $",
+  risk: "Risk score",
+  exposure: "Exposure $",
+} as const;
+
 export default function PostAuditRiskView({ cohort, onTrace }: Props) {
   const [useDigital, setUseDigital] = useState(false);
 
@@ -305,34 +334,34 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
               </p>
             )}
             {topRealized.length > 0 && (
-              <table className="audit-realized-table data-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Retailer</th>
-                    <th>Auditor</th>
-                    <th>Period</th>
-                    <th className="num">Lookback</th>
-                    <th className="num">Amount</th>
-                    <th></th>
+              <table role="table" className="audit-realized-table data-table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader">{REALIZED_COLS.id}</th>
+                    <th role="columnheader">{REALIZED_COLS.retailer}</th>
+                    <th role="columnheader">{REALIZED_COLS.auditor}</th>
+                    <th role="columnheader">{REALIZED_COLS.period}</th>
+                    <th role="columnheader" className="num">{REALIZED_COLS.lookback}</th>
+                    <th role="columnheader" className="num">{REALIZED_COLS.amount}</th>
+                    <th role="columnheader"></th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                   {topRealized.map((d) => (
-                    <tr key={d.deduction_id}>
-                      <td className="audit-id">{d.deduction_id}</td>
-                      <td>{partnerLabel(d.retailer, true)}</td>
-                      <td>{d.post_audit?.auditor_name ?? "n/a"}</td>
-                      <td>
+                    <tr role="row" key={d.deduction_id}>
+                      <td role="cell" className="audit-id">{d.deduction_id}</td>
+                      <td role="cell" data-label={REALIZED_COLS.retailer}>{partnerLabel(d.retailer, true)}</td>
+                      <td role="cell" data-label={REALIZED_COLS.auditor}>{d.post_audit?.auditor_name ?? "n/a"}</td>
+                      <td role="cell" data-label={REALIZED_COLS.period}>
                         {d.post_audit
                           ? `${d.post_audit.audit_period_start} → ${d.post_audit.audit_period_end}`
                           : "n/a"}
                       </td>
-                      <td className="num">
+                      <td role="cell" data-label={REALIZED_COLS.lookback} className="num">
                         {d.post_audit?.lookback_months ?? "n/a"} mo
                       </td>
-                      <td className="num">{formatDollars(d.amount)}</td>
-                      <td>
+                      <td role="cell" data-label={REALIZED_COLS.amount} className="num">{formatDollars(d.amount)}</td>
+                      <td role="cell">
                         <button
                           className="audit-trace-btn trace-btn"
                           onClick={() => onTrace(d.deduction_id)}
@@ -359,33 +388,33 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
             passes audits through from its underlying retailers.
           </p>
         </header>
-        <table className="audit-retailer-table data-table">
-          <thead>
-            <tr>
-              <th>Retailer</th>
-              <th className="num">Cohort $</th>
-              <th className="num">Exposure $</th>
-              <th className="num">Exposure %</th>
-              <th className="num">Realized claims</th>
-              <th>Audit profile</th>
+        <table role="table" className="audit-retailer-table data-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">{RETAILER_COLS.retailer}</th>
+              <th role="columnheader" className="num">{RETAILER_COLS.cohort}</th>
+              <th role="columnheader" className="num">{RETAILER_COLS.exposure}</th>
+              <th role="columnheader" className="num">{RETAILER_COLS.exposurePct}</th>
+              <th role="columnheader" className="num">{RETAILER_COLS.realized}</th>
+              <th role="columnheader">{RETAILER_COLS.profile}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {retailerRows.map((r) => (
-              <tr key={r.id}>
-                <td className="audit-retailer-name">{r.name}</td>
-                <td className="num">{formatDollars(r.total)}</td>
-                <td className="num">
+              <tr role="row" key={r.id}>
+                <td role="cell" className="audit-retailer-name">{r.name}</td>
+                <td role="cell" data-label={RETAILER_COLS.cohort} className="num">{formatDollars(r.total)}</td>
+                <td role="cell" data-label={RETAILER_COLS.exposure} className="num">
                   <strong>{formatDollars(r.exposure)}</strong>
                 </td>
-                <td
+                <td role="cell" data-label={RETAILER_COLS.exposurePct}
                   className={`num ${
                     r.exposurePct >= 0.5 ? "audit-high" : ""
                   }`}
                 >
                   {formatPercent(r.exposurePct)}
                 </td>
-                <td className="num">
+                <td role="cell" data-label={RETAILER_COLS.realized} className="num">
                   {r.realizedCount > 0 ? (
                     <>
                       {formatCount(r.realizedCount)}
@@ -398,7 +427,7 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
                     <span className="muted">none</span>
                   )}
                 </td>
-                <td className="audit-profile">
+                <td role="cell" data-label={RETAILER_COLS.profile} className="audit-profile">
                   {r.profile || (
                     <span className="muted">No specific profile on file.</span>
                   )}
@@ -417,20 +446,20 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
             paper records lose, missing records are gone on contact.
           </p>
         </header>
-        <table className="audit-evidence-table data-table">
-          <thead>
-            <tr>
-              <th>Evidence</th>
-              <th className="num">Count</th>
-              <th className="num">Cohort $</th>
-              <th className="num">Risk score</th>
-              <th className="num">Exposure $</th>
+        <table role="table" className="audit-evidence-table data-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">{EVIDENCE_COLS.evidence}</th>
+              <th role="columnheader" className="num">{EVIDENCE_COLS.count}</th>
+              <th role="columnheader" className="num">{EVIDENCE_COLS.cohort}</th>
+              <th role="columnheader" className="num">{EVIDENCE_COLS.risk}</th>
+              <th role="columnheader" className="num">{EVIDENCE_COLS.exposure}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {evidenceRows.map((r) => (
-              <tr key={r.category} className={`evidence-${r.category}`}>
-                <td>
+              <tr role="row" key={r.category} className={`evidence-${r.category}`}>
+                <td role="cell">
                   <span
                     className={`audit-evidence-marker marker-${r.category}`}
                   >
@@ -438,12 +467,12 @@ export default function PostAuditRiskView({ cohort, onTrace }: Props) {
                   </span>{" "}
                   {EVIDENCE_LABEL[r.category]}
                 </td>
-                <td className="num">{formatCount(r.count)}</td>
-                <td className="num">{formatDollars(r.dollars)}</td>
-                <td className="num">
+                <td role="cell" data-label={EVIDENCE_COLS.count} className="num">{formatCount(r.count)}</td>
+                <td role="cell" data-label={EVIDENCE_COLS.cohort} className="num">{formatDollars(r.dollars)}</td>
+                <td role="cell" data-label={EVIDENCE_COLS.risk} className="num">
                   {formatPercent(AUDIT_RISK[r.category])}
                 </td>
-                <td className="num">
+                <td role="cell" data-label={EVIDENCE_COLS.exposure} className="num">
                   <strong>{formatDollars(r.exposure)}</strong>
                 </td>
               </tr>
