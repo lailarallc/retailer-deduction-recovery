@@ -8,9 +8,18 @@
  * narrower than the table's min-content width (measured 2026-12-12 on the
  * live data, in the comments) plus about 40px of headroom.
  *
- * The declarations must match the stacked
- * rules in App.css's @media (max-width: 640px) block. If you change one,
- * change both.
+ * Thresholds come from data, not from the design: each breakpoint is the
+ * table's min-content width on the live JSON as exported on 2026-12-12,
+ * plus about 40px of headroom. A re-export with longer cell values (a new
+ * retailer name, a bigger dollar figure) can widen a table past its
+ * breakpoint, and it would then overflow its container between the old
+ * and new widths. After any re-export, re-measure: at 1440px, read each
+ * table's scrollWidth with the stacking switched off, and raise any
+ * breakpoint that is now within 40px of it.
+ *
+ * The declarations must match the stacked rules in App.css's
+ * @media (max-width: 640px) block. If you change one, change both:
+ * src/tables-fit.test.ts fails when the two drift apart.
  */
 .table-scroll,
 .audit-realized,
