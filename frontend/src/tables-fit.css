@@ -1,0 +1,387 @@
+/*
+ * tables-fit.css: data tables never scroll sideways, at any width.
+ *
+ * Owner rulings 2026-12-09 (phones) and 2026-12-12 (every width): a table
+ * that does not fit its container stacks each row as a labeled block, the
+ * same treatment App.css gives every table at 640px and below. Each wrapper
+ * below is a size container, and each table stacks when its container is
+ * narrower than the table's min-content width (measured 2026-12-12 on the
+ * live data, in the comments) plus about 40px of headroom.
+ *
+ * The declarations must match the stacked
+ * rules in App.css's @media (max-width: 640px) block. If you change one,
+ * change both.
+ */
+.table-scroll,
+.audit-realized,
+.audit-by-retailer,
+.audit-by-evidence,
+.pressure-crosstab {
+  container-type: inline-size;
+}
+
+/* origin-cluster-table: min-content 918px */
+@container (max-width: 959.98px) {
+  table.data-table.origin-cluster-table, table.data-table.origin-cluster-table tbody, table.data-table.origin-cluster-table tr, table.data-table.origin-cluster-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.origin-cluster-table colgroup {
+    display: none;
+  }
+  table.data-table.origin-cluster-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.origin-cluster-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.origin-cluster-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.origin-cluster-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.origin-cluster-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.origin-cluster-table td:empty {
+    display: none;
+  }
+}
+
+/* cohort-table: min-content 810px */
+@container (max-width: 859.98px) {
+  table.data-table.cohort-table, table.data-table.cohort-table tbody, table.data-table.cohort-table tr, table.data-table.cohort-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.cohort-table colgroup {
+    display: none;
+  }
+  table.data-table.cohort-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.cohort-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.cohort-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.cohort-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.cohort-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.cohort-table td:empty {
+    display: none;
+  }
+}
+
+/* cost-table: min-content 776px */
+@container (max-width: 819.98px) {
+  table.data-table.cost-table, table.data-table.cost-table tbody, table.data-table.cost-table tr, table.data-table.cost-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.cost-table colgroup {
+    display: none;
+  }
+  table.data-table.cost-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.cost-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.cost-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.cost-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.cost-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.cost-table td:empty {
+    display: none;
+  }
+}
+
+/* pressure-table: min-content 699px */
+@container (max-width: 739.98px) {
+  table.data-table.pressure-table, table.data-table.pressure-table tbody, table.data-table.pressure-table tr, table.data-table.pressure-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.pressure-table colgroup {
+    display: none;
+  }
+  table.data-table.pressure-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.pressure-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.pressure-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.pressure-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.pressure-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.pressure-table td:empty {
+    display: none;
+  }
+}
+
+/* audit-realized-table: min-content 627px */
+@container (max-width: 679.98px) {
+  table.data-table.audit-realized-table, table.data-table.audit-realized-table tbody, table.data-table.audit-realized-table tr, table.data-table.audit-realized-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.audit-realized-table colgroup {
+    display: none;
+  }
+  table.data-table.audit-realized-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.audit-realized-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.audit-realized-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.audit-realized-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.audit-realized-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.audit-realized-table td:empty {
+    display: none;
+  }
+}
+
+/* origin-summary-table, audit-retailer-table: min-content 549, 576px */
+@container (max-width: 619.98px) {
+  table.data-table.origin-summary-table, table.data-table.origin-summary-table tbody, table.data-table.origin-summary-table tr, table.data-table.origin-summary-table td,
+  table.data-table.audit-retailer-table, table.data-table.audit-retailer-table tbody, table.data-table.audit-retailer-table tr, table.data-table.audit-retailer-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.origin-summary-table colgroup,
+  table.data-table.audit-retailer-table colgroup {
+    display: none;
+  }
+  table.data-table.origin-summary-table thead,
+  table.data-table.audit-retailer-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.origin-summary-table tr,
+  table.data-table.audit-retailer-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.origin-summary-table td,
+  table.data-table.audit-retailer-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.origin-summary-table td[data-label],
+  table.data-table.audit-retailer-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.origin-summary-table td[data-label]::before,
+  table.data-table.audit-retailer-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.origin-summary-table td:empty,
+  table.data-table.audit-retailer-table td:empty {
+    display: none;
+  }
+}
+
+/* audit-evidence-table, pressure-crosstab-table: min-content 421, 377px */
+@container (max-width: 459.98px) {
+  table.data-table.audit-evidence-table, table.data-table.audit-evidence-table tbody, table.data-table.audit-evidence-table tr, table.data-table.audit-evidence-table td,
+  table.data-table.pressure-crosstab-table, table.data-table.pressure-crosstab-table tbody, table.data-table.pressure-crosstab-table tr, table.data-table.pressure-crosstab-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table.audit-evidence-table colgroup,
+  table.data-table.pressure-crosstab-table colgroup {
+    display: none;
+  }
+  table.data-table.audit-evidence-table thead,
+  table.data-table.pressure-crosstab-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.data-table.audit-evidence-table tr,
+  table.data-table.pressure-crosstab-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  table.data-table.audit-evidence-table td,
+  table.data-table.pressure-crosstab-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  table.data-table.audit-evidence-table td[data-label],
+  table.data-table.pressure-crosstab-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  table.data-table.audit-evidence-table td[data-label]::before,
+  table.data-table.pressure-crosstab-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    color: var(--ink-soft);
+  }
+  table.data-table.audit-evidence-table td:empty,
+  table.data-table.pressure-crosstab-table td:empty {
+    display: none;
+  }
+}

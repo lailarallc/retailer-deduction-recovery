@@ -13,9 +13,9 @@
 
 /* Below the desktop breakpoint (1025px) eight equal columns are narrower
    than their nowrap content, so text from one cell ran into the next.
-   Let columns size to content instead; the table then grows past the
-   wrapper and .table-scroll scrolls it sideways (design system: tables
-   get a horizontal scroll wrapper on small screens). */
+   Let columns size to content instead. Where that is wider than the
+   wrapper, the rows stack as labeled blocks (tables-fit.css); nothing
+   scrolls sideways at any width (owner ruling, 2026-12-12). */
 @media (max-width: 1024px) {
   .cohort-table-wrap {
     -webkit-overflow-scrolling: touch;

@@ -521,8 +521,10 @@ tr:last-child td { border-bottom: 0; }
   border-bottom: none;
 }
 
+/* No sideways scroll box at any width (owner ruling, 2026-12-12): a table
+   that does not fit its .table-scroll container stacks instead (tables-fit.css). */
 .table-scroll {
-  overflow-x: auto;
+  overflow-x: visible;
 }
 
 /* Phone: every data table stacks each row as a labeled block

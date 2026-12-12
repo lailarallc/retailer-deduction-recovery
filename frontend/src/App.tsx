@@ -20,6 +20,7 @@ import PostAuditRiskView from "./audit/PostAuditRiskView";
 import RetailerScorecardView from "./scorecard/RetailerScorecardView";
 import OriginClusteringView from "./origin/OriginClusteringView";
 import "./App.css";
+import "./tables-fit.css";
 
 export default function App() {
   const [summary, setSummary] = useState<Summary | null>(null);
