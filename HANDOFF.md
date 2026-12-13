@@ -909,3 +909,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Shawn reviews PR #24. Thresholds come from today's live data; the stacked CSS is duplicated in App.css and tables-fit.css.
 
 ---
+
+## 2026-12-12 19:39
+
+**Started from:** Chart-rule sweep after the table sweep; Sankey scrolled 900/275 at 375.
+
+**Did:** #22 Sankey fits at every width (container query at 900px; copy "source to destination"). #24 tables stack when their container is too narrow, with the threshold comment in tables-fit.css and src/tables-fit.test.ts (fails if it drifts from App.css). Both merged and passing live, 375 to 1440, every chapter. Fleet: trade-spend #7, leakybucket #5/#7/#9, master #8, decompose #5/#6, spinrate #3/#4, design-system #2, all merged.
+
+**State:** Live passes at every width checked. #26 (this PLAN later job + this wrap) is doc-only, CI green, not merged ("merge nothing", 2026-12-12).
+
+**Next:** Shawn merges #26. Check the builder-reqs table (Ch3, after a trace) at 641-1024: not covered by tables-fit.css. After the next re-export, run the PLAN "Later" width re-check.
+
+---
