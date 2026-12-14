@@ -168,3 +168,39 @@ cinderhaven-data-platform.
 **Status:** Resolved
 
 **Tags:** basis, win rate, dollars vs count, hero copy, 49.8
+
+### 2026-12-12 — Measuring Plotly charts on hidden tabs reports a false 700px
+
+**Attempted:** Measured chart widths at 375 by loading each page and scanning every element, without opening each tab first.
+
+**Why it didn't work:** Plotly draws a chart that sits in a hidden tab at its 700px default and only autosizes when the tab opens. Voidfinder, spinrate and decompose were reported as "700/343" offenders; with each tab open they were 343/343.
+
+**What we tried instead:** Click each tab, wait about 10s, then measure. Done-test now says "every tab, with the chart visible" (design-system DECISIONS 2026-12-12).
+
+**Status:** Resolved
+
+**Tags:** measurement, plotly, hidden tab, responsive, false positive
+
+### 2026-12-12 — Preview server child processes outlived TaskStop and locked worktrees
+
+**Attempted:** Stopped `vite preview` / `astro preview` background tasks with TaskStop, then `git worktree remove`.
+
+**Why it didn't work:** The node child processes kept running and held the worktree folders ("Invalid argument" / "being used by another process").
+
+**What we tried instead:** Found them with Get-CimInstance Win32_Process (node.exe whose CommandLine contains the worktree path), stopped them, then removed the folders.
+
+**Status:** Resolved (workaround)
+
+**Tags:** windows, worktree, vite, astro, node, process cleanup
+
+### 2026-12-12 — "Merge the four" read as covering follow-up PRs
+
+**Attempted:** Merged the spinrate label-overlap PR (#4) under Shawn's "merge the four", which was given for the four cut-off PRs.
+
+**Why it didn't work:** Scope was misread. The approval named four PRs; the overlap fixes were new PRs. Shawn's hold ("merge for each one") arrived after #4 had deployed. Separately, two sessions merged the same PRs in parallel, so overlap commits pushed to already-merged branches never reached main.
+
+**What we tried instead:** Reported the early merge at once; Shawn kept #4. Moved the stranded fixes to new branches and PRs from origin/main. Rule going forward: an approval covers the PRs it names, as they stood; a new PR needs its own "merge", and before pushing to a PR branch, check the PR is still open.
+
+**Status:** Resolved
+
+**Tags:** process, merge approval, scope, parallel sessions, stale branch
