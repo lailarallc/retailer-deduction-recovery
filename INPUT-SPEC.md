@@ -35,7 +35,7 @@ data limitation** in the deliverable — never silently zeroed.
 | Canonical | Type | Unlocks |
 |---|---|---|
 | `retailer` | string | Per-retailer scorecard (volume, recovered, recovery rate). Absent → by-retailer omitted. |
-| `dispute_filed` | date **or** yes/no | Whether the deduction was disputed. A non-blank value ⇒ disputed; blank ⇒ counted in the "never filed" cohort (the core "~two-thirds are never fought" story). Absent column → recovery analysis unavailable. |
+| `dispute_filed` | date **or** yes/no | Whether the deduction was disputed. A non-blank value ⇒ disputed; blank ⇒ counted in the "never filed" cohort (the core "~two-thirds are never fought" story), unless the line shows recovered dollars, which counts it as disputed (disclosed). Absent column → disputes filed, the never-filed cohort and the recovered / disputed rate are unavailable; recovered / total still computes. |
 | `recovered_amount` | number ≥ 0 | Recovered dollars. Drives both recovery bases (recovered / total, and recovered / disputed). Absent → treated as 0 with a disclosure. |
 | `dispute_outcome` | string | won / partial / lost / pending — the outcome mix. Absent → by-outcome omitted. |
 | `dispute_deadline` | date | Timeline-pressure exposure (dollars past deadline). Absent → timeline view omitted. |

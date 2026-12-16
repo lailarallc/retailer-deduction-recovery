@@ -130,6 +130,7 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
     no_dispute_count = 0
     no_dispute_dollar = 0.0
     labor_hours = 0.0
+    recovered_without_filing = 0
     by_type: dict[str, dict] = {}
     by_retailer: dict[str, dict] = {}
     by_outcome: dict[str, dict] = {}
@@ -149,11 +150,17 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
         bt["count"] += 1
         bt["dollar"] += amt
 
-        disputed = have_dispute and _is_disputed(disp_s.iloc[i])
         rec = _num(recovered_s.iloc[i]) if have_recovered else 0.0
+        # Recovered dollars count toward the total whether or not a dispute is
+        # recorded, so the headline matches the by-retailer table. A line with
+        # recovered dollars was disputed even if dispute_filed is blank.
+        disputes_recovered += rec
+        filed = have_dispute and _is_disputed(disp_s.iloc[i])
+        disputed = have_dispute and (filed or rec > 0)
+        if disputed and not filed:
+            recovered_without_filing += 1
         if disputed:
             disputes_filed += 1
-            disputes_recovered += rec
             if have_labor:
                 labor_hours += _num(labor_s.iloc[i])
         else:
@@ -216,7 +223,11 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
     if not have_retailer:
         limitations.append("No `retailer` column — per-retailer scorecard omitted.")
     if not have_dispute:
-        limitations.append("No `dispute_filed` column — recovery rate and the never-filed cohort could not be computed.")
+        limitations.append("No `dispute_filed` column — disputes filed, the never-filed cohort and the "
+                           "recovery rate on disputed dollars could not be computed.")
+    if recovered_without_filing:
+        limitations.append(f"{recovered_without_filing:,} line(s) show recovered dollars but no filed dispute; "
+                           "counted as disputed.")
     if not have_recovered:
         limitations.append("No `recovered_amount` column — recovered dollars treated as $0; recovery bases omitted.")
     if not have_outcome:
