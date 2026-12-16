@@ -163,7 +163,7 @@ export default function CohortTableView({ cohort, onSelectDeduction, activeDeduc
                 onClick={() => onSelectDeduction(d.deduction_id)}
                 className={d.deduction_id === activeDeductionId ? "active-row" : ""}
               >
-                <td role="cell" className="mono">{d.deduction_id.slice(0, 8)}</td>
+                <td role="cell" className="mono">{d.deduction_id}</td>
                 <td role="cell" data-label={COHORT_COLS.date}>{d.deduction_date}</td>
                 <td role="cell" data-label={COHORT_COLS.retailer}>{partnerLabel(d.retailer, true)}</td>
                 <td role="cell" data-label={COHORT_COLS.type}>{TYPE_LABELS[d.deduction_type] || d.deduction_type}</td>
