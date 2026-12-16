@@ -255,6 +255,12 @@ Each entry:
 - **Do not:** Revert to the Economist cool-gray palette. Future visual
   tweaks should stay within the Lailara Design System's token vocabulary.
 
+### 2026-12-16 — Postgres password comes from libpq, not POSTGRES_PASSWORD
+
+- **Why:** An earlier history scrub left `scripts/20_export_json.py` reading POSTGRES_PASSWORD into `pw` and never using it. Two fleet repos already settled the shape: channel-profitability-analysis (DECISIONS 2026-12-11, passing POSTGRES_PASSWORD is the owner's call, still open) and product-data-health-audit (libpq only). Owner chose libpq here on 2026-12-16.
+- **Scope:** `scripts/20_export_json.py`; tests/test_prod_guard_wiring.py.
+- **Do not:** read POSTGRES_PASSWORD or put a password in the fallback URL. Set PGPASSWORD, a pgpass file, or DATABASE_URL. The prod guard still runs before any connect.
+
 ---
 
 ## Output Formats

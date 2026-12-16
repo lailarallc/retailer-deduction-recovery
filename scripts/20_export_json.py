@@ -75,8 +75,9 @@ class _Connection:
 def connect():
     url = os.environ.get("DATABASE_URL")
     if not url:
-        pw = os.environ.get("POSTGRES_PASSWORD", "")
-        url = f"postgresql://postgres@localhost:5432/cinderhaven"
+        # The password reaches Postgres through libpq: PGPASSWORD or a pgpass
+        # file. POSTGRES_PASSWORD is not read (DECISIONS 2026-12-16).
+        url = "postgresql://postgres@localhost:5432/cinderhaven"
     prod_guard.check(url)  # refuses a fly tunnel to production
     return _Connection(url)
 
