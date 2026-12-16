@@ -272,7 +272,7 @@ def test_recovered_with_blank_dispute_filed_counts_as_disputed(cfg, tmp_path):
     # D002 recovered $200 but its dispute_filed is blank: it counts in the
     # headline and as a filed dispute, and the report discloses it.
     text = _CLEAN.replace("D002,label_fine,800.00,2025-04-02,Cedarwood Foods,,0,,0",
-                          "D002,label_fine,800.00,2025-04-02,Cedarwood Foods,,200,,0")
+                          "D002,label_fine,800.00,2025-04-02,Cedarwood Foods,,200,won,1.0")
     src = _write(tmp_path, "ledger.csv", text)
     result = client_mode.run(cfg, src, str(tmp_path / "out"))
     import json
@@ -283,8 +283,19 @@ def test_recovered_with_blank_dispute_filed_counts_as_disputed(cfg, tmp_path):
     assert t["deductions_no_dispute_count"] == 1
     assert t["recovered_of_disputed_rate"] == pytest.approx(1250.25 / 2600.75, abs=1e-4)
     assert sum(b["recovered"] for b in s["by_retailer"]) == pytest.approx(t["disputes_recovered"])
+    # The promoted row's labor and outcome count with the other disputes.
+    assert t["labor_hours"] == pytest.approx(3.5 + 1.0 + 2.0 + 1.5)
+    won = next(b for b in s["by_outcome"] if b["outcome"] == "won")
+    assert won["count"] == 2 and won["dollar"] == pytest.approx(450.25 + 200)
     html = open(result["report"], encoding="utf-8").read()
-    assert "recovered dollars but no filed dispute" in html
+    assert "1 line(s) show recovered dollars but no filed dispute" in html
+
+
+def test_no_disclosure_when_every_recovery_has_a_filed_dispute(cfg, tmp_path):
+    src = _write(tmp_path, "ledger.csv", _CLEAN)
+    result = client_mode.run(cfg, src, str(tmp_path / "out"))
+    html = open(result["report"], encoding="utf-8").read()
+    assert "recovered dollars but no filed dispute" not in html
 
 
 def test_negative_amount_flagged(cfg_identity, tmp_path):
