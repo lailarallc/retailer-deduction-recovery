@@ -38,3 +38,5 @@ jobs:
       - run: npm ci
       - name: Demo golden (js)
         run: npx vitest run src/demoGolden.test.ts
+      - name: Full frontend suite
+        run: npx vitest run
