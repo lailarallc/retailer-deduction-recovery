@@ -9,15 +9,13 @@ Read `../lailara-design-system/LAILARA_DESIGN_SYSTEM.md` before any visual work 
 
 An interactive React demo that makes retailer deduction losses visible
 and actionable for a specialty food manufacturer (Cinderhaven Provisions,
-a fictional stand-in modeled on a real prospect). The tool takes a
+a fictional company with a synthetic dataset). The tool takes a
 backlog of unresolved deductions and traces each one through five
 compounding failures — no visibility into the full picture, process
 gaps generating avoidable deductions, weak evidence, inaccessible
 records, and missed dispute windows — showing what's recoverable,
-what's preventable, and what each operational fix is worth. Dual
-purpose: working demo for a specific prospect introduction (via
-friend referral) and portfolio showcase for future clients. The
-prospect's CEO likes playing with data, so the tool must be
+what's preventable, and what each operational fix is worth. It is a
+portfolio example on invented data. The tool must be
 interactive and explorable, not a static report.
 
 **Business question this project answers:** Cinderhaven has outgrown
