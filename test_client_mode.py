@@ -251,6 +251,23 @@ def test_recovered_without_dispute_column_counts_in_headline(tmp_path):
     assert sum(b["recovered"] for b in s["by_retailer"]) == pytest.approx(t["disputes_recovered"])
 
 
+def test_labor_without_dispute_column_is_unknown_not_zero(tmp_path):
+    # Labor is summed over disputed rows; with no dispute_filed column it must
+    # be reported as unknown (None) and disclosed, never as 0 hours.
+    p = tmp_path / "engagement.demo.yml"
+    p.write_text(_CONFIG_IDENTITY + "  labor_hours: labor_hours\n", encoding="utf-8")
+    src = _write(tmp_path, "labor.csv",
+                 "deduction_id,deduction_type,amount,deduction_date,labor_hours\n"
+                 "D1,short_ship,100,2025-01-01,3\n")
+    result = client_mode.run(str(p), src, str(tmp_path / "out"))
+    import json
+    t = json.load(open(result["summary_json"], encoding="utf-8"))["totals"]
+    assert t["labor_hours"] is None
+    assert t["fte_equivalent"] is None
+    html = open(result["report"], encoding="utf-8").read()
+    assert "dispute labor and the outcome mix" in html
+
+
 def test_recovered_with_blank_dispute_filed_counts_as_disputed(cfg, tmp_path):
     # D002 recovered $200 but its dispute_filed is blank: it counts in the
     # headline and as a filed dispute, and the report discloses it.
