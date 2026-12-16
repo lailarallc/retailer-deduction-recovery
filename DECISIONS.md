@@ -262,6 +262,19 @@ Each entry:
 - **Scope:** `scripts/20_export_json.py`; tests/test_prod_guard_wiring.py.
 - **Do not:** read POSTGRES_PASSWORD or put a password in the fallback URL. Set PGPASSWORD, a pgpass file, or DATABASE_URL. The prod guard still runs before any connect.
 
+### 2026-12-16 — Client mode: a recovered dollar counts everywhere, and implies a dispute (/improve, for owner review)
+
+- **Why:** `compute_analytics` summed recovered dollars only on rows it judged disputed, while the by-retailer table summed every row. With no `dispute_filed` column the headline read Recovered $0 / 0.0%; with a blank `dispute_filed` on a recovered row the headline dropped the dollars. Money cannot be recovered without a dispute, so a row with recovered > 0 counts as disputed even when `dispute_filed` is blank or an explicit "no". The report discloses how many rows this applied to. Overriding an explicit "no" is a judgment call, recorded here for Shawn's after-the-fact review; the safe alternative (count the dollars, leave the row undisputed) would let recovered/disputed exceed 100%.
+- **Also:** with no `dispute_filed` column, dispute labor and the outcome mix are reported as unavailable, not as 0 hours / empty.
+- **Scope:** `client_mode.py` `compute_analytics`: the headline `disputes_recovered`, `recovery_rate`, `recovered_of_disputed_rate`, `disputes_filed`, never-filed cohort, `labor_hours`/`fte_equivalent`, `by_outcome`, and `by_retailer.recovered`; INPUT-SPEC.md §dispute_filed.
+- **Do not:** gate any recovered-dollar total in `compute_analytics` on the disputed flag. Every surface that sums `recovered_amount` (headline `disputes_recovered`, `recovery_rate`, `recovered_of_disputed_rate` numerator, `by_retailer.recovered`, `by_outcome.dollar`) must add the same rows, and the headline must equal the by-retailer sum (tests: `test_recovered_without_dispute_column_counts_in_headline`, `test_recovered_with_blank_dispute_filed_counts_as_disputed`).
+
+### 2026-12-16 — CI runs the full Vitest suite; lint stays out of CI for now (/improve)
+
+- **Why:** Only `src/demoGolden.test.ts` gated merges and deploys; 77 other frontend tests ran only by hand. golden.yml's JS job and deploy.yml (before build) now run `npx vitest run`. ESLint has 35 standing errors (27 `no-explicit-any`, 5 `set-state-in-effect`, 2 `only-export-components`, 1 `prefer-const`); adding it to CI would turn every run red, and the `set-state-in-effect` fixes change render logic, so they need their own pass.
+- **Scope:** `.github/workflows/golden.yml`, `.github/workflows/deploy.yml`, `frontend/package.json` (`deploy`/`preview` now use `wrangler pages`, matching deploy.yml).
+- **Do not:** reintroduce `wrangler deploy` (Worker) anywhere: `frontend/package.json` scripts or `.github/workflows/deploy.yml`. The site is the Pages project `retailer-deduction-recovery`.
+
 ---
 
 ## Output Formats

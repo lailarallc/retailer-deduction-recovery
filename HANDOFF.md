@@ -921,3 +921,21 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Shawn merges #26. Check the builder-reqs table (Ch3, after a trace) at 641-1024: not covered by tables-fit.css. After the next re-export, run the PLAN "Later" width re-check.
 
 ---
+
+## 2026-12-16 — /improve due batch (branch claude/improve-2026-12-16)
+
+**Started from:** Scheduled /improve batch. Last audit 2026-09-23; its critical client-mode bug was still open.
+
+**Did:** Seven local commits in worktree `C:\Users\mssha\projects\published\retailer-deduction-recovery-improve-2026-12-16` on branch `claude/improve-2026-12-16` (from origin/main 5fda6aa). Client mode: headline Recovered and recovery rate now count every recovered dollar and match the by-retailer table; a recovered row counts as disputed and is disclosed; labor is "unavailable", not 0 hours, when there is no dispute_filed column. `npm run deploy`/`preview` use `wrangler pages`. CI runs the full Vitest suite (87) on PRs and before deploy. CLAUDE.md re-export steps say PGPASSWORD. Code review: 4 reviewers, 10 findings, all P3; 3 at confidence 75+, 2 fixed, 1 partly (zero/negative recovered cases untested); 7 below the gate. gitleaks: 3 hits, all the `.env.example` localhost placeholder.
+
+**State:** Not pushed, no PR. Tests: client-mode 19/19, golden py 10/10, golden js 10/10, full Vitest 87/87, drift and engagement guard clean. ESLint still 35 errors (not in CI).
+
+**Needs you:**
+1. Merge the branch. It changes deploy.yml, so the merge runs a Pages deploy (same frontend, rebuilt).
+2. Review DECISIONS 2026-12-16: a recovered row with dispute_filed "no" now counts as disputed (disclosed in the report).
+3. README:20 "~42% to ~65%": the 65% basis is still unchecked. Keep, restate, or drop it?
+4. Friend preview (Phase E) is still pending.
+
+**Next:** ESLint pass (35 errors; set-state-in-effect changes need UI checks), then add lint to CI. Builder-reqs table width check at 641-1024. After the next re-export, the PLAN "Later" width re-check.
+
+---
