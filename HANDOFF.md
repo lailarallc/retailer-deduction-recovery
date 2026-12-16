@@ -17,8 +17,8 @@ completed in chat.
 **Did:** Ran full project interview covering business case, domain
 context (five compounding failures: visibility, root cause/process
 gaps, evidence quality, evidence accessibility, timeliness),
-deduction taxonomy, prospect profile (CEO who likes playing with
-data, friend referral, Cinderhaven modeled on real prospect),
+deduction taxonomy, audience profile (a CEO who likes playing with
+data; Cinderhaven is fictional and its data is synthetic),
 technology decisions (React + HTML, static JSON, Netlify), feature
 list (ten features including Sankey flow, recovery simulation,
 cost-to-dispute filter, post-audit risk exposure, origin point

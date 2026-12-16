@@ -102,11 +102,11 @@ Each entry:
 ## Data & Schema
 
 ### 2025-05-07 — Model retailer-specific behaviors as realistically as possible
-- **Why:** The prospect works with the same retailers in the
+- **Why:** A food brand of this size works with the same retailers as the
   Cinderhaven dataset (Walmart, Costco, Whole Foods, UNFI, KeHE,
   regional chains). Realistic dispute processes, deadlines, portal
-  quirks, and deduction codes make the demo credible — the
-  prospect should recognize their own retailers' behavior.
+  quirks, and deduction codes make the demo credible — a
+  reader in the industry should recognize their own retailers' behavior.
 - **Scope:** synthetic data generation
 - **Do not:** use generic "Retailer A / B / C" abstractions
 
