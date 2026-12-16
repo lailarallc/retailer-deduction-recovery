@@ -208,7 +208,8 @@ Each entry:
 - **Scope:** data pipeline
 - **Do not:** treat `data/cinderhaven_deductions.db` as authoritative.
   To re-export JSON, start `flyctl proxy 5432:5432 -a cinderhaven-db`,
-  set `POSTGRES_PASSWORD`, and run `python scripts/20_export_json.py`.
+  set `PGPASSWORD` (was POSTGRES_PASSWORD; changed 2026-12-16, see that
+  entry), and run `python scripts/20_export_json.py`.
 
 ### 2026-05-17 — Dataset at 16.4% deduction-to-revenue ratio is intentional
 - **Why:** The expanded dataset ($10.8M / 13,496 deductions / 36 months)

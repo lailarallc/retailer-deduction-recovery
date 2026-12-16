@@ -51,7 +51,9 @@ does not reflect the current dataset.
 
 To re-export JSON from Postgres:
 1. `flyctl proxy 5432:5432 -a cinderhaven-db`
-2. `set POSTGRES_PASSWORD=<password from cinderhaven-data-platform/.env>`
+2. Set `PGPASSWORD` (or a pgpass file, or `DATABASE_URL`) from
+   cinderhaven-data-platform/.env. The script does not read
+   POSTGRES_PASSWORD (DECISIONS 2026-12-16).
 3. `python scripts/20_export_json.py`
 4. `python scripts/21_validate_dataset.py`
 
