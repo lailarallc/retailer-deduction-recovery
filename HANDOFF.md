@@ -975,3 +975,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Trace the ~65%: the code uses 0.644, and the claim is also on the website's Ten Decisions page.
 
 ---
+
+## 2026-12-18 18:22
+
+**What changed:** Tests no longer read the local .env (shared fixture in tests/conftest.py), PR #39.
+
+**Why:** Since 2026-12-17 the scripts load .env for unset variables; in a folder that has one, one test failed and one other no longer reached the fallback address.
+
+**State:** Same test result with and without a .env; CI on main is green. CI does not run these tests. No script or CI file changed.
+
+**Next:** Nothing open from this change.
+
+---
