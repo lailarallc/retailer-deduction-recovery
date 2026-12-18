@@ -143,6 +143,54 @@ Logged 2026-12-12 (Shawn: a later job, not now).
       Open question for Shawn when this comes up: keep this as a
       manual step, or add an automated check.
 
+### Improvement pass 2026-12-16 (branch claude/improve-2026-12-16)
+
+**Goal:** Improvement pass: fix the client-mode recovery headline,
+gate deploys on the full frontend suite, retire the Worker deploy
+scripts, and correct stale docs.
+
+**Why this arc, why now:** Scheduled /improve batch, 2026-12-16. No
+owner interview (batch run); open items came from the 2026-09-23 audit
+and HANDOFF. Audit found: the 2026-09-23 critical client-mode bug was
+still open; `npm run deploy` still used `wrangler deploy`; CI ran 10 of
+87 frontend tests; CLAUDE.md told a re-export to set POSTGRES_PASSWORD,
+which the script stopped reading that morning.
+
+**Tasks:**
+- [x] Client mode: headline Recovered counts every recovered dollar; a
+      recovered row counts as disputed and is disclosed (5c544e1).
+- [x] Client mode: without dispute_filed, labor is unknown, not 0 hours
+      (aeecbb9, from code review).
+- [x] Client-mode tests pin labor, outcome and disclosure for promoted
+      rows (a7d86c4, from code review).
+- [x] frontend/package.json deploy/preview use `wrangler pages` (fd06876).
+- [x] CI: full Vitest suite in golden.yml and before deploy (5459c3b).
+- [x] Docs: PGPASSWORD re-export steps; README test count, data/ line
+      (b768542).
+
+**Out of scope (deferred, with reason):**
+- ESLint's 35 errors: the `set-state-in-effect` fixes change render
+  logic in App, Explorer, DisputeBuilder and TimelinePressure; needs
+  its own pass with UI checks. Lint stays out of CI until then.
+- README:20 "~42% to ~65%": basis of the 65% still unchecked; a
+  figure question for Shawn.
+- summary.json `by_outcome.dollar` is recovered dollars, not deduction
+  dollars: a schema rename would touch the frontend types and goldens.
+- Non-finite or negative `recovered_amount` cells (`_num` accepts
+  "nan"/"inf"): preflight types the column as a number; add a guard
+  if a client ledger shows one.
+- Builder-reqs table width check (HANDOFF 2026-12-12) and the "Later"
+  width re-check: need a browser pass after the next re-export.
+- Friend preview (Phase E): Shawn's.
+
+**Definition of done:**
+- `python -m pytest test_client_mode.py -q` passes, including the four
+  new client-mode tests, and the headline Recovered equals the
+  by-retailer sum in both new fixtures.
+- `grep "wrangler deploy" frontend/package.json` returns nothing.
+- golden.yml and deploy.yml each run `npx vitest run`.
+- CLAUDE.md re-export steps name PGPASSWORD; README says 87 tests.
+
 ---
 
 ## Decomposition: Narrative chapter restructure
@@ -310,3 +358,10 @@ Arc 2 addresses this.
 - **Checks run:** Vitest 72/72 pass; pytest 34/34 pass; tsc -b clean; eslint 31 errors; canonical drift gate clean; engagement guard clean; no secrets found (.env.example uses the default local placeholder). Manual security/code-quality/data-correctness pass replaced /security-review, /ce:review and data-science-reviewer.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve due batch, 2026-12-16)
+- **What was reviewed:** code (client_mode.py, frontend scripts), CI workflows, tests, docs, workflow files, git history secrets (gitleaks), ce-code-review (correctness, testing, project-standards/maintainability, kieran-python)
+- **What was fixed:** client-mode headline Recovered/recovery rate (the 2026-09-23 critical); labor reported as unknown without dispute_filed; four new client-mode tests; local deploy/preview scripts use Pages; CI runs the full 87-test Vitest suite on PRs and before deploy; CLAUDE.md/DECISIONS re-export steps say PGPASSWORD; README test count and data/ line
+- **Deferred:** ESLint 35 errors (render-logic changes, own pass); README 65% basis (owner figure question); by_outcome.dollar naming (schema change); non-finite recovered cells; table width re-checks (browser pass); friend preview (owner)
+- **Next review:** 2027-01-13

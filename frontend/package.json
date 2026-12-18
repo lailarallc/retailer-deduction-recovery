@@ -8,8 +8,8 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "lint": "eslint .",
-    "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "preview": "npm run build && wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name retailer-deduction-recovery --branch=main"
   },
   "dependencies": {
     "@fontsource/playfair-display": "^5.2.8",

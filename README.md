@@ -55,12 +55,12 @@ python scripts/21_validate_dataset.py
 - **Frontend** — React 19 (Vite), TypeScript, D3 + d3-sankey for the Sankey diagram, custom SVG/HTML for remaining views
 - **Data pipeline** — Python export script reads Fly.io Postgres (cinderhaven-data-platform) via flyctl proxy and writes three static JSON files the app consumes (summary, deductions, retailers)
 - **Hosting** — Cloudflare Pages (static site, no backend)
-- **Testing** — Vitest + React Testing Library (59 unit tests covering domain logic, navigation state, and component rendering)
+- **Testing** — Vitest + React Testing Library (87 unit tests covering domain logic, navigation state, and component rendering)
 
 ## Project structure
 
 ```
-data/               SQLite database and schema docs
+data/               Schema docs (the data itself lives in Fly.io Postgres)
 research/retailers/ Per-retailer deduction process notes (Walmart, Costco, WFM, UNFI, KeHE, etc.)
 scripts/            Python pipeline: JSON export, validation
 frontend/

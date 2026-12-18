@@ -230,6 +230,74 @@ def test_optional_columns_absent_are_disclosed(cfg_identity, tmp_path):
     assert "recovery rate" in html.lower() and "could not be computed" in html
 
 
+def test_recovered_without_dispute_column_counts_in_headline(tmp_path):
+    # recovered_amount present, dispute_filed absent: the headline Recovered and
+    # recovery rate must match the by-retailer table, not read $0 / 0.0%.
+    p = tmp_path / "engagement.demo.yml"
+    p.write_text(_CONFIG_IDENTITY + "  retailer: retailer\n  recovered_amount: recovered_amount\n",
+                 encoding="utf-8")
+    src = _write(tmp_path, "nodisp.csv",
+                 "deduction_id,deduction_type,amount,deduction_date,retailer,recovered_amount\n"
+                 "D1,short_ship,100,2025-01-01,Harborline Markets,40\n"
+                 "D2,label_fine,300,2025-02-01,Cedarwood Foods,0\n")
+    result = client_mode.run(str(p), src, str(tmp_path / "out"))
+    import json
+    s = json.load(open(result["summary_json"], encoding="utf-8"))
+    t = s["totals"]
+    assert t["disputes_recovered"] == pytest.approx(40.0)
+    assert t["recovery_rate"] == pytest.approx(40 / 400, abs=1e-4)
+    assert t["recovered_of_disputed_rate"] is None
+    assert t["disputes_filed"] is None
+    assert sum(b["recovered"] for b in s["by_retailer"]) == pytest.approx(t["disputes_recovered"])
+
+
+def test_labor_without_dispute_column_is_unknown_not_zero(tmp_path):
+    # Labor is summed over disputed rows; with no dispute_filed column it must
+    # be reported as unknown (None) and disclosed, never as 0 hours.
+    p = tmp_path / "engagement.demo.yml"
+    p.write_text(_CONFIG_IDENTITY + "  labor_hours: labor_hours\n", encoding="utf-8")
+    src = _write(tmp_path, "labor.csv",
+                 "deduction_id,deduction_type,amount,deduction_date,labor_hours\n"
+                 "D1,short_ship,100,2025-01-01,3\n")
+    result = client_mode.run(str(p), src, str(tmp_path / "out"))
+    import json
+    t = json.load(open(result["summary_json"], encoding="utf-8"))["totals"]
+    assert t["labor_hours"] is None
+    assert t["fte_equivalent"] is None
+    html = open(result["report"], encoding="utf-8").read()
+    assert "dispute labor and the outcome mix" in html
+
+
+def test_recovered_with_blank_dispute_filed_counts_as_disputed(cfg, tmp_path):
+    # D002 recovered $200 but its dispute_filed is blank: it counts in the
+    # headline and as a filed dispute, and the report discloses it.
+    text = _CLEAN.replace("D002,label_fine,800.00,2025-04-02,Cedarwood Foods,,0,,0",
+                          "D002,label_fine,800.00,2025-04-02,Cedarwood Foods,,200,won,1.0")
+    src = _write(tmp_path, "ledger.csv", text)
+    result = client_mode.run(cfg, src, str(tmp_path / "out"))
+    import json
+    s = json.load(open(result["summary_json"], encoding="utf-8"))
+    t = s["totals"]
+    assert t["disputes_recovered"] == pytest.approx(1250.25)
+    assert t["disputes_filed"] == 4
+    assert t["deductions_no_dispute_count"] == 1
+    assert t["recovered_of_disputed_rate"] == pytest.approx(1250.25 / 2600.75, abs=1e-4)
+    assert sum(b["recovered"] for b in s["by_retailer"]) == pytest.approx(t["disputes_recovered"])
+    # The promoted row's labor and outcome count with the other disputes.
+    assert t["labor_hours"] == pytest.approx(3.5 + 1.0 + 2.0 + 1.5)
+    won = next(b for b in s["by_outcome"] if b["outcome"] == "won")
+    assert won["count"] == 2 and won["dollar"] == pytest.approx(450.25 + 200)
+    html = open(result["report"], encoding="utf-8").read()
+    assert "1 line(s) show recovered dollars but no filed dispute" in html
+
+
+def test_no_disclosure_when_every_recovery_has_a_filed_dispute(cfg, tmp_path):
+    src = _write(tmp_path, "ledger.csv", _CLEAN)
+    result = client_mode.run(cfg, src, str(tmp_path / "out"))
+    html = open(result["report"], encoding="utf-8").read()
+    assert "recovered dollars but no filed dispute" not in html
+
+
 def test_negative_amount_flagged(cfg_identity, tmp_path):
     src = _write(tmp_path, "neg.csv",
                  "deduction_id,deduction_type,amount,deduction_date\n"

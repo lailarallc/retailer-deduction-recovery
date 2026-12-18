@@ -130,6 +130,7 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
     no_dispute_count = 0
     no_dispute_dollar = 0.0
     labor_hours = 0.0
+    recovered_without_filing = 0
     by_type: dict[str, dict] = {}
     by_retailer: dict[str, dict] = {}
     by_outcome: dict[str, dict] = {}
@@ -149,11 +150,17 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
         bt["count"] += 1
         bt["dollar"] += amt
 
-        disputed = have_dispute and _is_disputed(disp_s.iloc[i])
         rec = _num(recovered_s.iloc[i]) if have_recovered else 0.0
+        # Recovered dollars count toward the total whether or not a dispute is
+        # recorded, so the headline matches the by-retailer table. A line with
+        # recovered dollars was disputed even if dispute_filed is blank.
+        disputes_recovered += rec
+        filed = have_dispute and _is_disputed(disp_s.iloc[i])
+        disputed = have_dispute and (filed or rec > 0)
+        if disputed and not filed:
+            recovered_without_filing += 1
         if disputed:
             disputes_filed += 1
-            disputes_recovered += rec
             if have_labor:
                 labor_hours += _num(labor_s.iloc[i])
         else:
@@ -177,8 +184,11 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
     recovery_rate = (disputes_recovered / total_dollar) if total_dollar else 0.0
     disputed_dollar = total_dollar - no_dispute_dollar
     recovered_of_disputed = (disputes_recovered / disputed_dollar) if disputed_dollar else None
-    fte_whole_window = round(labor_hours / 2080, 2) if have_labor else None
-    fte_annualized = (labor_hours * 12 / window_months / 2080) if (have_labor and window_months) else None
+    # Labor is summed over disputed rows only; with no dispute_filed column no
+    # row is known to be disputed, so labor is unknown, not zero.
+    labor_known = have_labor and have_dispute
+    fte_whole_window = round(labor_hours / 2080, 2) if labor_known else None
+    fte_annualized = (labor_hours * 12 / window_months / 2080) if (labor_known and window_months) else None
 
     for bt in by_type.values():
         bt["pct_count"] = round(bt["count"] / n, 4) if n else 0
@@ -201,7 +211,7 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
             "disputes_recovered": round(disputes_recovered, 2) if have_recovered else None,
             "recovery_rate": round(recovery_rate, 4) if have_recovered else None,
             "recovered_of_disputed_rate": round(recovered_of_disputed, 4) if recovered_of_disputed is not None else None,
-            "labor_hours": round(labor_hours, 1) if have_labor else None,
+            "labor_hours": round(labor_hours, 1) if labor_known else None,
             "fte_equivalent": fte_whole_window,
             "deductions_no_dispute_count": no_dispute_count if have_dispute else None,
             "deductions_no_dispute_dollar": round(no_dispute_dollar, 2) if have_dispute else None,
@@ -216,7 +226,12 @@ def compute_analytics(read, report, config) -> tuple[dict, list[str]]:
     if not have_retailer:
         limitations.append("No `retailer` column — per-retailer scorecard omitted.")
     if not have_dispute:
-        limitations.append("No `dispute_filed` column — recovery rate and the never-filed cohort could not be computed.")
+        limitations.append("No `dispute_filed` column — disputes filed, the never-filed cohort, the "
+                           "recovery rate on disputed dollars, dispute labor and the outcome mix "
+                           "could not be computed.")
+    if recovered_without_filing:
+        limitations.append(f"{recovered_without_filing:,} line(s) show recovered dollars but no filed dispute; "
+                           "counted as disputed.")
     if not have_recovered:
         limitations.append("No `recovered_amount` column — recovered dollars treated as $0; recovery bases omitted.")
     if not have_outcome:
