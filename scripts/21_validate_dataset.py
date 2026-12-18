@@ -30,6 +30,19 @@ from pathlib import Path
 import prod_guard
 import psycopg2
 
+
+def _load_dotenv(path=Path(__file__).resolve().parent.parent / ".env"):
+    """Load the repo's gitignored .env; variables already set (CI, Fly) win."""
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            key, sep, val = line.strip().partition("=")
+            if sep and key and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), val.strip().strip("'\""))
+
+
+_load_dotenv()
+
+
 ROOT = Path(__file__).resolve().parent.parent
 JSON_DIR = ROOT / "frontend" / "public" / "json"
 
