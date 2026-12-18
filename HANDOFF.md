@@ -963,3 +963,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-18 11:40
+
+**What changed:** Client mode: recovered dollars count everywhere, and a recovered line counts as disputed (disclosed in the report).
+
+**Why:** Owner kept the rule 2026-12-18 (NEEDS-YOU #128).
+
+**State:** Site content unchanged; redeployed by the merge. The ~65% claim in README is untouched.
+
+**Next:** Trace the ~65%: the code uses 0.644, and the claim is also on the website's Ten Decisions page.
+
+---
