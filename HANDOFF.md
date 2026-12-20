@@ -999,3 +999,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 14:56
+
+**What changed:** README says strong-evidence disputes already recover ~62%; the ~65% claim is gone (PR #42).
+
+**Why:** The 65% was the simulator's own input (64.4%), not a result: live data shows $127,505 of $204,586. Owner approved it as rulings item 1 (#128).
+
+**State:** CI green on main. App and simulator input unchanged, so nothing redeployed.
+
+**Next:** Restate the 62% after the platform's U12 relock.
+
+---
