@@ -987,3 +987,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 10:45
+
+**What changed:** CI runs the Python tests, with a decoy .env
+
+**Why:** The database-login fallback tests broke on a laptop in December and CI could not see it.
+
+**State:** golden.yml only; no app code or figure changed. With the .env protection removed, two of these tests fail, so the check works. test_canonical_regression.py still runs only locally (its database is gitignored).
+
+**Next:** Nothing open from this change.
+
+---
