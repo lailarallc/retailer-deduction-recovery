@@ -25,6 +25,25 @@ jobs:
       - name: Demo golden (python)
         run: python -m pytest tests/test_demo_golden.py -q
 
+  # The rest of the Python suite: the prod guard and the database-login fallback.
+  # test_canonical_regression.py needs data/cinderhaven_deductions.db, which is
+  # gitignored, so it runs only in a local checkout.
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements.txt pytest
+      # A developer's folder has a .env and CI does not, so a test that reads it
+      # would fail only on a laptop. This decoy makes that failure show up here.
+      - name: Decoy .env
+        run: printf 'DATABASE_URL=postgresql://decoy@decoy.invalid:5432/decoy\nPOSTGRES_PASSWORD=decoy\n' > .env
+      - name: Python tests
+        run: python -m pytest tests -q --ignore=tests/test_canonical_regression.py
+
   golden-js:
     runs-on: ubuntu-latest
     defaults:
