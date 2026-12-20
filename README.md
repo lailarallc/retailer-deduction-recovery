@@ -17,7 +17,7 @@ Ten connected views are organized into four narrative chapters: **The Problem** 
 | Sankey flow | All deductions split by type, dispute readiness, and outcome; click to zoom |
 | Deduction explorer | Six-card drill-down: the deduction, peer context, root cause, evidence quality, accessibility, timeliness |
 | Causation trace | One order's chronological chain: PO, pack, ship, delivery, deduction, dispute, outcome |
-| Recovery simulation | Toggle five operational fixes on/off; with five evidence-quality fixes, recovery on strong-evidence disputes rises from ~42% to ~65% per disputed dollar |
+| Recovery simulation | Toggle five operational fixes on/off. Disputes with strong evidence already recover ~62% per disputed dollar, against ~42% across all disputes |
 | Cost-to-dispute triage | Per-deduction expected recovery vs. labour cost; fight / marginal / write-off buckets |
 | Dispute builder | Evidence readiness per retailer's rules: what exists, what is missing, what is inferable |
 | Timeline pressure | Deductions mapped against retailer-specific dispute deadlines; expired dollar exposure |
