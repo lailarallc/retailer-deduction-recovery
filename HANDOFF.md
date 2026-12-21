@@ -1011,3 +1011,15 @@ done. Remaining PLAN.md items: friend preview + feedback incorporation.
 **Next:** Restate the 62% after the platform's U12 relock.
 
 ---
+
+## 2026-12-21 13:22
+
+**What changed:** Build tools updated within their current major versions; read-only workflow tokens.
+
+**Why:** OPEN-ITEMS #75: Dependabot and code-scan alerts.
+
+**State:** npm audit finds 0. The new build matches the old one pixel for pixel at 1440 and 375. 87 tests pass. Nothing visitors see changed.
+
+**Next:** Nothing open from this change.
+
+---
