@@ -130,6 +130,8 @@ export interface Dispute {
   was_within_deadline?: boolean | null;
   outcome: string;
   recovered_amount: number;
+  // What the dispute argues over. Absent in data exported before the platform had it: then the whole deduction.
+  disputed_amount?: number;
   closed_date: string | null;
   labor_hours: number;
   evidence: Evidence[];
