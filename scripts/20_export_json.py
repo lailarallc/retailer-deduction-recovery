@@ -95,11 +95,26 @@ def connect():
     return _Connection(url)
 
 
+# A promo billback the platform marks inside_trade_allowance is a part of its
+# payment's trade allowance, so it is not a deduction here, and neither is a
+# dispute over it (platform U11, ruling
+# 20261223-2316). to_jsonb reads the flag as NULL on a database built before the
+# column, where every row counts as it did.
+DEDUCTIONS = """(
+    SELECT a.* FROM int_all_deductions a
+    WHERE (to_jsonb(a) ->> 'inside_trade_allowance') IS DISTINCT FROM 'true'
+)"""
+DISPUTES = f"""(
+    SELECT x.* FROM int_all_disputes x
+    WHERE x.deduction_id IN (SELECT counted.deduction_id FROM {DEDUCTIONS} counted)
+)"""
+
+
 def build_summary(con) -> dict:
     cur = con.cursor()
 
     window = cur.execute(
-        "SELECT MIN(deduction_date) AS start, MAX(deduction_date) AS end FROM int_all_deductions"
+        f"SELECT MIN(deduction_date) AS start, MAX(deduction_date) AS end FROM {DEDUCTIONS} d"
     ).fetchone()
     window_start = window["start"] if isinstance(window["start"], date) else date.fromisoformat(window["start"])
     window_end = window["end"] if isinstance(window["end"], date) else date.fromisoformat(window["end"])
@@ -108,19 +123,19 @@ def build_summary(con) -> dict:
     # and the "(N months)" shown in the UI subtitle.
     window_months = (window_end.year - window_start.year) * 12 + (window_end.month - window_start.month) + 1
 
-    totals_row = cur.execute("""
+    totals_row = cur.execute(f"""
         SELECT
             COUNT(*) AS deductions_count,
             ROUND(SUM(deduction_amount), 2) AS deductions_dollar
-        FROM int_all_deductions
+        FROM {DEDUCTIONS} d
     """).fetchone()
 
-    disputes_row = cur.execute("""
+    disputes_row = cur.execute(f"""
         SELECT
             COUNT(*) AS disputes_filed,
             ROUND(SUM(recovered_amount), 2) AS disputes_recovered,
             ROUND(SUM(labor_hours), 1) AS labor_hours
-        FROM int_all_disputes
+        FROM {DISPUTES} disp
     """).fetchone()
 
     orders_row = cur.execute("""
@@ -139,9 +154,9 @@ def build_summary(con) -> dict:
     fte = (disputes_row["labor_hours"] or 0) / 2080.0
 
     by_type = []
-    for row in cur.execute("""
+    for row in cur.execute(f"""
         SELECT deduction_type, COUNT(*) AS count, ROUND(SUM(deduction_amount), 2) AS dollar
-        FROM int_all_deductions
+        FROM {DEDUCTIONS} d
         GROUP BY deduction_type
         ORDER BY dollar DESC
     """).fetchall():
@@ -150,7 +165,7 @@ def build_summary(con) -> dict:
         by_type.append(row)
 
     by_retailer = []
-    for row in cur.execute("""
+    for row in cur.execute(f"""
         SELECT
             d.partner_id,
             r.name,
@@ -158,9 +173,9 @@ def build_summary(con) -> dict:
             COUNT(*) AS deductions,
             ROUND(SUM(d.deduction_amount), 2) AS dollar,
             ROUND(SUM(disp.recovered_amount), 2) AS recovered
-        FROM int_all_deductions d
+        FROM {DEDUCTIONS} d
         JOIN int_all_partners r ON r.partner_id = d.partner_id
-        LEFT JOIN int_all_disputes disp ON disp.deduction_id = d.deduction_id
+        LEFT JOIN {DISPUTES} disp ON disp.deduction_id = d.deduction_id
         GROUP BY d.partner_id, r.name, r.channel_type
         ORDER BY dollar DESC
     """).fetchall():
@@ -170,27 +185,27 @@ def build_summary(con) -> dict:
         by_retailer.append(row)
 
     by_outcome = []
-    for row in cur.execute("""
+    for row in cur.execute(f"""
         SELECT outcome, COUNT(*) AS count, ROUND(SUM(recovered_amount), 2) AS dollar
-        FROM int_all_disputes
+        FROM {DISPUTES} disp
         GROUP BY outcome
         ORDER BY count DESC
     """).fetchall():
         by_outcome.append(row)
 
     by_evidence_quality = []
-    for row in cur.execute("""
+    for row in cur.execute(f"""
         SELECT evidence_quality, COUNT(*) AS count
-        FROM int_all_disputes
+        FROM {DISPUTES} disp
         GROUP BY evidence_quality
         ORDER BY count DESC
     """).fetchall():
         by_evidence_quality.append(row)
 
-    deductions_no_dispute = cur.execute("""
+    deductions_no_dispute = cur.execute(f"""
         SELECT COUNT(*) AS n, ROUND(SUM(d.deduction_amount), 2) AS dollar
-        FROM int_all_deductions d
-        LEFT JOIN int_all_disputes disp ON disp.deduction_id = d.deduction_id
+        FROM {DEDUCTIONS} d
+        LEFT JOIN {DISPUTES} disp ON disp.deduction_id = d.deduction_id
         WHERE disp.dispute_id IS NULL
     """).fetchone()
 
@@ -231,7 +246,7 @@ def build_deductions(con) -> list[dict]:
     orders = {o["order_id"]: o for o in cur.execute("SELECT * FROM int_all_orders").fetchall()}
     pack_records = {p["order_id"]: p for p in cur.execute("SELECT * FROM stg_retailer_pack_records").fetchall()}
     shipments = {s["order_id"]: s for s in cur.execute("SELECT * FROM int_all_shipments").fetchall()}
-    disputes = {d["deduction_id"]: d for d in cur.execute("SELECT * FROM int_all_disputes").fetchall()}
+    disputes = {d["deduction_id"]: d for d in cur.execute(f"SELECT * FROM {DISPUTES} disp").fetchall()}
 
     # dispute_evidence grouped by dispute_id
     evidence_by_dispute: dict[str, list[dict]] = defaultdict(list)
@@ -249,7 +264,7 @@ def build_deductions(con) -> list[dict]:
     audit_by_deduction = {a["deduction_id"]: a for a in cur.execute("SELECT * FROM stg_retailer_post_audit_claims").fetchall()}
 
     out = []
-    for d in cur.execute("SELECT * FROM int_all_deductions").fetchall():
+    for d in cur.execute(f"SELECT * FROM {DEDUCTIONS} d").fetchall():
         partner = partners.get(d["partner_id"], {})
         code = codes.get(d["code_id"]) if d.get("code_id") else None
         order = orders.get(d["order_id"]) if d["order_id"] else None
@@ -313,6 +328,8 @@ def build_deductions(con) -> list[dict]:
                 "evidence_quality": dispute.get("evidence_quality"),
                 "outcome": dispute["outcome"],
                 "recovered_amount": dispute["recovered_amount"],
+                # Only where the database has it: what the dispute argues over, which can be less than the deduction.
+                **({"disputed_amount": dispute["disputed_amount"]} if "disputed_amount" in dispute else {}),
                 "closed_date": dispute["closed_date"],
                 "labor_hours": dispute["labor_hours"],
                 "evidence": evidence_by_dispute.get(dispute["dispute_id"], []),

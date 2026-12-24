@@ -64,6 +64,9 @@ TARGETS = {
     "stg_retailer_edi_requirements":  (30, 60),
 }
 
+# The rows 20_export_json.py counts: not a billback inside its payment's trade allowance.
+COUNTED = "(to_jsonb(a) ->> 'inside_trade_allowance') IS DISTINCT FROM 'true'"
+
 ANNUAL_DOLLAR_TARGET = (750_000, 1_200_000)
 RECOVERY_RATE_TARGET = (0.05, 0.20)  # 5-20%; lean team should be on the lower side
 
@@ -273,7 +276,7 @@ def main() -> int:
 
     # ===== Dollar volume =====
     print("\nDollar volume:")
-    total = float(cur.execute("SELECT SUM(deduction_amount) FROM int_all_deductions").fetchone()[0] or 0)
+    total = float(cur.execute(f"SELECT SUM(a.deduction_amount) FROM int_all_deductions a WHERE {COUNTED}").fetchone()[0] or 0)
     window = cur.execute(
         "SELECT MIN(deduction_date), MAX(deduction_date) FROM int_all_deductions"
     ).fetchone()
@@ -287,7 +290,9 @@ def main() -> int:
     else:
         rep.warn(f"Annualized deductions ${annualized:,.0f} outside target ${ANNUAL_DOLLAR_TARGET[0]:,}-${ANNUAL_DOLLAR_TARGET[1]:,}")
 
-    recovered = float(cur.execute("SELECT SUM(recovered_amount) FROM int_all_disputes").fetchone()[0] or 0)
+    recovered = float(cur.execute(
+        f"SELECT SUM(x.recovered_amount) FROM int_all_disputes x JOIN int_all_deductions a USING (deduction_id) WHERE {COUNTED}"
+    ).fetchone()[0] or 0)
     if recovered <= total:
         rep.passed(f"Total recovered (${recovered:,.0f}) <= total deductions (${total:,.0f})")
     else:
@@ -344,7 +349,7 @@ def main() -> int:
         deductions_json = JSON_DIR / "deductions.json"
         if deductions_json.exists():
             n_json = len(json.loads(deductions_json.read_text(encoding="utf-8")))
-            n_db = cur.execute("SELECT COUNT(*) FROM int_all_deductions").fetchone()[0]
+            n_db = cur.execute(f"SELECT COUNT(*) FROM int_all_deductions a WHERE {COUNTED}").fetchone()[0]
             if n_json == n_db:
                 rep.passed(f"deductions.json has {n_json:,} records, matches DB")
             else:

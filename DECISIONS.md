@@ -287,6 +287,14 @@ Each entry:
 
 [No entries yet]
 
+### 2026-12-24 — Trade is never counted twice (Claude, for owner review)
+
+**Decision:** The export leaves out billbacks the platform marks as inside the trade allowance, and disputes over them; disputed dollars are `disputed_amount` where the export has it.
+
+**Why:** In the rebuilt world a promo billback is one part of its payment's trade allowance (platform U11, ruling 20261223-2316), so adding the two counts trade twice. Today's production still has billbacks on top of the allowance, so today's figures must not move. The code reads the platform's own flag, `int_all_deductions.inside_trade_allowance`, through `to_jsonb`: missing or false, every row counts as before; true, the row is left out. No switch to remember on go-live day.
+
+**Scope:** `scripts/20_export_json.py`, `scripts/21_validate_dataset.py`, `frontend/src/computeKpis.ts`. The shipped JSON is untouched and every golden figure holds. **Open for the go-live:** the canon's dispute count and per-disputed-dollar rate keep disputes over trade claims; this page's leave them out, so its rows and totals agree with each other. The two will differ by those disputes.
+
 ---
 
 ## Reversed / Superseded

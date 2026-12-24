@@ -1,9 +1,14 @@
 import type { Deduction } from "./types";
 
+function disputedDollars(d: Deduction) {
+  return d.dispute?.disputed_amount ?? d.amount;
+}
+
 export function computeKpis(ds: Deduction[]) {
   let dollar = 0;
   let recovered = 0;
   let disputedCount = 0;
+  let disputedDollar = 0;
   let noDisputeCount = 0;
   let noDisputeDollar = 0;
   let laborHours = 0;
@@ -11,6 +16,7 @@ export function computeKpis(ds: Deduction[]) {
     dollar += d.amount;
     if (d.dispute) {
       disputedCount++;
+      disputedDollar += disputedDollars(d);
       recovered += d.dispute.recovered_amount || 0;
       laborHours += d.dispute.labor_hours || 0;
     } else {
@@ -23,6 +29,7 @@ export function computeKpis(ds: Deduction[]) {
     dollar,
     recovered,
     disputedCount,
+    disputedDollar,
     noDisputeCount,
     noDisputeDollar,
     laborHours,
@@ -39,12 +46,12 @@ export function heroRates(ds: Deduction[]) {
   let closedRecovered = 0;
   for (const d of ds) {
     if (d.dispute && d.dispute.outcome !== "pending") {
-      closedDollar += d.amount;
+      closedDollar += disputedDollars(d);
       closedRecovered += d.dispute.recovered_amount || 0;
     }
   }
   return {
-    recoveredOverDisputed: k.recovered / (k.dollar - k.noDisputeDollar),
+    recoveredOverDisputed: k.recovered / k.disputedDollar,
     recoveredOverClosed: closedRecovered / closedDollar,
   };
 }
