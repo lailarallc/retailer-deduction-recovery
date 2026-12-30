@@ -350,16 +350,16 @@ export function selectionLabel(sel: Selection | null, retailerName?: string): st
 }
 
 export const OUTCOME_COLORS: Record<string, string> = {
-  Won:                  "#0e6e5a", // Hong Kong-25
-  "Won full":           "#0e6e5a", // Hong Kong-25
-  "Won partial":        "#0e6e5a", // Hong Kong-25
-  "Partial win":        "#0e6e5a", // Hong Kong-25
+  Won:                  "#1f6b57", // Hong Kong-25
+  "Won full":           "#1f6b57", // Hong Kong-25
+  "Won partial":        "#1f6b57", // Hong Kong-25
+  "Partial win":        "#1f6b57", // Hong Kong-25
   Pending:              "#b3b3b3", // London-70
-  Abandoned:            "#b82d4a", // Tokyo-40
-  Lost:                 "#b82d4a", // Tokyo-40
-  "Lost: evidence":    "#b82d4a", // Tokyo-40
-  "Lost: deadline":    "#b82d4a", // Tokyo-40
-  "Lost: no response": "#b82d4a", // Tokyo-40
-  "Lost: other":       "#b82d4a", // Tokyo-40
-  "Never filed":        "#b82d4a", // Tokyo-40
+  Abandoned:            "#b04468", // Tokyo-40
+  Lost:                 "#b04468", // Tokyo-40
+  "Lost: evidence":    "#b04468", // Tokyo-40
+  "Lost: deadline":    "#b04468", // Tokyo-40
+  "Lost: no response": "#b04468", // Tokyo-40
+  "Lost: other":       "#b04468", // Tokyo-40
+  "Never filed":        "#b04468", // Tokyo-40
 };
