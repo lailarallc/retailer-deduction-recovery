@@ -12,8 +12,8 @@
   --rule-light: #e0e0e0;    /* London-90: subtle internal separators */
 
   /* Brand red (rationed — text and 1px rules only) */
-  --accent: #cc100a;         /* Red-42: section flags, brand accent */
-  --accent-red: #cc100a;     /* Red-42 */
+  --accent: #b04468;         /* Tokyo-40 berry: section flags, accent */
+  --accent-red: #b04468;     /* Tokyo-40 berry (red is for errors only) */
 
   /* Chicago (accent blue) */
   --accent-blue: #1f2e7a;   /* Chicago-20: primary buttons, data anchor */
@@ -28,7 +28,7 @@
   /* Tokyo (berry/rose) — used for negative in divergent context */
   --accent-rose: #b04468;   /* Tokyo-40: losses, negative outcomes */
 
-  --neg: #cc100a;            /* Red-42 */
+  --neg: #b04468;            /* Tokyo-40 berry */
   --pos: #1f6b57;            /* Hong Kong-25 */
 
   /* Semantic surface fills (family step 95) */
