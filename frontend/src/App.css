@@ -19,26 +19,26 @@
   --accent-blue: #1f2e7a;   /* Chicago-20: primary buttons, data anchor */
 
   /* Hong Kong (teal) */
-  --accent-teal: #158f75;   /* Hong Kong-35: positive, supporting data */
-  --accent-green: #0e6e5a;  /* Hong Kong-25: success, wins */
+  --accent-teal: #00775a;   /* Hong Kong-35: positive, supporting data */
+  --accent-green: #1f6b57;  /* Hong Kong-25: success, wins */
 
   /* Singapore (orange) */
-  --accent-gold: #ee8a2a;   /* Singapore-55: warnings */
+  --accent-gold: #3a8fd0;   /* Sky-55: warnings */
 
   /* Tokyo (berry/rose) — used for negative in divergent context */
-  --accent-rose: #b82d4a;   /* Tokyo-40: losses, negative outcomes */
+  --accent-rose: #b04468;   /* Tokyo-40: losses, negative outcomes */
 
   --neg: #cc100a;            /* Red-42 */
-  --pos: #0e6e5a;            /* Hong Kong-25 */
+  --pos: #1f6b57;            /* Hong Kong-25 */
 
   /* Semantic surface fills (family step 95) */
   --surface-danger: #fce8e7;  /* Red-95 */
-  --surface-warning: #fdeee0; /* Singapore-95 */
-  --surface-success: #e4f5f0; /* Hong Kong-95 */
+  --surface-warning: #e4f2fe; /* Sky-95 */
+  --surface-success: #e1ede8; /* Hong Kong-95 */
   --surface-info: #e8eaf4;    /* Chicago-95 */
 
   /* Typography */
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
