@@ -14,7 +14,6 @@ import ExplorerView from "./explorer/ExplorerView";
 import CausationTraceView from "./causation/CausationTraceView";
 import RecoverySimulationView from "./simulation/RecoverySimulationView";
 import CostToDisputeView from "./cost/CostToDisputeView";
-import DisputeBuilderView from "./builder/DisputeBuilderView";
 import TimelinePressureView from "./pressure/TimelinePressureView";
 import PostAuditRiskView from "./audit/PostAuditRiskView";
 import RetailerScorecardView from "./scorecard/RetailerScorecardView";
@@ -260,13 +259,9 @@ export default function App() {
 
       {activeChapter === 3 && (
         <>
-          <DisputeBuilderView
-            cohort={filteredDeductions ?? deductions}
-            retailers={retailers}
-            tracedDeductionId={tracedDeductionId}
-            onTrace={traceAndNavigate}
-          />
-
+          {/* DisputeBuilderView is hidden until its rework (owner, 2026-12-31):
+              it does not match the retailers' evidence names, so it marks every
+              deduction "Not disputable". */}
           <PostAuditRiskView
             cohort={filteredDeductions ?? deductions}
             onTrace={traceAndNavigate}

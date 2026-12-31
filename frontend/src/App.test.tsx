@@ -192,7 +192,10 @@ describe("App chapter navigation", () => {
     const user = await renderApp();
     await user.click(clickTab(/The Evidence Gap/));
 
-    expect(document.querySelector(".builder")).toBeInTheDocument();
+    expect(document.querySelector(".audit")).toBeInTheDocument();
+    expect(document.querySelector(".scorecard")).toBeInTheDocument();
+    // Hidden until its rework (owner, 2026-12-31).
+    expect(document.querySelector(".builder")).not.toBeInTheDocument();
   });
 
   it("shows chapter 4 views on tab click", async () => {
