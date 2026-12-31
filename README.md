@@ -10,7 +10,7 @@ Cinderhaven Provisions is a fictional ~$25M specialty food brand selling through
 
 This tool takes a $1.35M backlog across 16,917 deductions and makes the problem visible. It traces each deduction from its type through root cause, evidence quality, evidence accessibility, and dispute timeliness to its outcome — the five compounding failures: no visibility, process gaps, weak evidence, inaccessible records, and missed dispute windows.
 
-Ten connected views are organized into four narrative chapters: **The Problem** (Sankey flow and KPIs), **Why This Happens** (explorer, causation trace, origin clustering), **The Evidence Gap** (dispute builder, post-audit risk, retailer scorecard), and **What to Do About It** (recovery simulation, cost-to-dispute triage, timeline pressure). All ten views share a single selection state — click a Sankey band, pick a deduction type, or filter by retailer, and every view updates from the same cohort.
+Nine connected views are organized into four narrative chapters: **The Problem** (Sankey flow and KPIs), **Why This Happens** (explorer, causation trace, origin clustering), **The Evidence Gap** (post-audit risk, retailer scorecard), and **What to Do About It** (recovery simulation, cost-to-dispute triage, timeline pressure). All nine views share a single selection state — click a Sankey band, pick a deduction type, or filter by retailer, and every view updates from the same cohort.
 
 | View | What it shows |
 |---|---|
@@ -19,7 +19,6 @@ Ten connected views are organized into four narrative chapters: **The Problem** 
 | Causation trace | One order's chronological chain: PO, pack, ship, delivery, deduction, dispute, outcome |
 | Recovery simulation | Toggle five operational fixes on/off. Disputes with strong evidence already recover ~62% per disputed dollar, against ~42% across all disputes |
 | Cost-to-dispute triage | Per-deduction expected recovery vs. labour cost; fight / marginal / write-off buckets |
-| Dispute builder | Evidence readiness per retailer's rules: what exists, what is missing, what is inferable |
 | Timeline pressure | Deductions mapped against retailer-specific dispute deadlines; expired dollar exposure |
 | Post-audit risk | Forward-looking clawback exposure by retailer and evidence quality, paired with realized post-audit claims |
 | Retailer scorecard | Per-retailer comparison: deduction volume, recovery rate, deadline strictness, patterns |
