@@ -184,7 +184,10 @@ def main() -> int:
             WHERE d.code_id IS NOT NULL AND c.code_id IS NULL
         """),
         ("deductions.remittance_id -> remittances (no orphans)", """
-            SELECT COUNT(*) FROM int_all_deductions WHERE remittance_id IS NULL
+            -- empty is not broken: the platform leaves it empty until a payment takes the deduction
+            SELECT COUNT(*) FROM int_all_deductions d
+            LEFT JOIN int_all_remittances r ON r.remittance_id = d.remittance_id
+            WHERE d.remittance_id IS NOT NULL AND r.remittance_id IS NULL
         """),
         ("disputes.deduction_id -> deductions", """
             SELECT COUNT(*) FROM int_all_disputes d
