@@ -48,6 +48,15 @@ export const TYPE_LABELS: Record<string, string> = {
   vague: "Vague",
   spoilage: "Spoilage",
   slotting: "Slotting",
+  // The platform's types since 2026-12-23
+  late_otif: "Late delivery",
+  damaged_unsaleables: "Damaged",
+  spoilage_shortdated: "Spoilage",
+  receiving_miscount: "Receiving miscount",
+  label_pallet_asn: "Label, pallet or ship notice",
+  overage: "Overage",
+  post_audit: "Post-audit",
+  other: "Other",
 };
 
 // Display order for the type dropdown — by descending volume in the
@@ -63,6 +72,11 @@ export const TYPE_OPTIONS: string[] = [
   "Pricing error",
   "Spoilage",
   "Vague",
+  "Receiving miscount",
+  "Label, pallet or ship notice",
+  "Overage",
+  "Post-audit",
+  "Other",
   "Slotting",
 ];
 
@@ -81,6 +95,14 @@ export const OPERATIONAL_TYPES: ReadonlySet<string> = new Set([
   "pricing_error",
   "vague",
   "spoilage",
+  "late_otif",
+  "damaged_unsaleables",
+  "spoilage_shortdated",
+  "receiving_miscount",
+  "label_pallet_asn",
+  "overage",
+  "post_audit",
+  "other",
 ]);
 
 export function isOperational(d: Deduction): boolean {
@@ -145,12 +167,19 @@ export function rootCauseFor(d: Deduction): string {
     return "Other label issue";
   }
   if (d.deduction_type === "pallet_fine") return "Pallet noncompliance";
-  if (d.deduction_type === "damaged") return "Damage at receiving";
-  if (d.deduction_type === "late_delivery") return "Delivery missed window";
+  if (d.deduction_type === "label_pallet_asn") {
+    if (d.pack_record?.label_scannable === false) return "Generic label";
+    if (d.shipment && (d.shipment.asn_sent_late || !d.shipment.asn_sent)) return "Ship notice late or missing";
+    return "Other label, pallet or ship-notice issue";
+  }
+  if (d.deduction_type === "receiving_miscount") return "Miscounted at receiving";
+  if (d.deduction_type === "overage") return "Shipped over the order";
+  if (d.deduction_type === "damaged" || d.deduction_type === "damaged_unsaleables") return "Damage at receiving";
+  if (d.deduction_type === "late_delivery" || d.deduction_type === "late_otif") return "Delivery missed window";
   if (d.deduction_type === "promo_billback") return "Promo program";
   if (d.deduction_type === "pricing_error") return "Pricing discrepancy";
   if (d.deduction_type === "vague") return "Opaque remittance";
-  if (d.deduction_type === "spoilage") {
+  if (d.deduction_type === "spoilage" || d.deduction_type === "spoilage_shortdated") {
     const desc = ((d.remittance_description ?? d.code?.name) ?? "").toLowerCase();
     if (desc.includes("temperature")) return "Heat exposure in transit";
     if (desc.includes("expired") || desc.includes("short-dated"))

@@ -66,9 +66,24 @@ const TOGGLES: ToggleSpec[] = [
   },
 ];
 
+// The platform's late_otif was late_delivery, and its label_pallet_asn is a label,
+// a pallet or a ship notice: the shipment and the pack record say which.
+const LATE_TYPES: ReadonlySet<string> = new Set(["late_delivery", "late_otif", "label_pallet_asn"]);
+
+function isLabelFault(d: Deduction): boolean {
+  return (
+    d.deduction_type === "label_fine" ||
+    (d.deduction_type === "label_pallet_asn" && d.pack_record?.label_scannable === false)
+  );
+}
+
+function isNoticeFault(d: Deduction): boolean {
+  return LATE_TYPES.has(d.deduction_type) && !!d.shipment && (d.shipment.asn_sent_late || !d.shipment.asn_sent);
+}
+
 function isEliminated(d: Deduction, t: SimToggles): boolean {
   if (t.compliant_labels) {
-    if (d.deduction_type === "label_fine") return true;
+    if (isLabelFault(d)) return true;
     if (
       d.deduction_type === "short_ship" &&
       d.pack_record?.label_scannable === false
@@ -83,9 +98,7 @@ function isEliminated(d: Deduction, t: SimToggles): boolean {
       return true;
   }
   if (t.edi_asn) {
-    if (d.deduction_type === "late_delivery" && d.shipment) {
-      if (d.shipment.asn_sent_late || !d.shipment.asn_sent) return true;
-    }
+    if (isNoticeFault(d)) return true;
   }
   return false;
 }
@@ -191,7 +204,7 @@ function countAffected(cohort: Deduction[], key: ToggleKey): number {
   let n = 0;
   for (const d of cohort) {
     if (key === "compliant_labels") {
-      if (d.deduction_type === "label_fine") n++;
+      if (isLabelFault(d)) n++;
       else if (
         d.deduction_type === "short_ship" &&
         d.pack_record?.label_scannable === false
@@ -215,12 +228,7 @@ function countAffected(cohort: Deduction[], key: ToggleKey): number {
       if (d.dispute?.filed_date && d.dispute_deadline &&
           new Date(d.dispute.filed_date) > new Date(d.dispute_deadline)) n++;
     } else if (key === "edi_asn") {
-      if (
-        d.deduction_type === "late_delivery" &&
-        d.shipment &&
-        (d.shipment.asn_sent_late || !d.shipment.asn_sent)
-      )
-        n++;
+      if (isNoticeFault(d)) n++;
     }
   }
   return n;

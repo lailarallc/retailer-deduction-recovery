@@ -9,6 +9,8 @@ import {
   rootCauseFor,
   selectionLabel,
   isOperational,
+  TYPE_LABELS,
+  TYPE_OPTIONS,
   AS_OF_DATE,
 
 } from "./domain";
@@ -545,5 +547,28 @@ describe("isOperational", () => {
 
   it("returns false for slotting", () => {
     expect(isOperational(makeDeduction({ deduction_type: "slotting" }))).toBe(false);
+  });
+});
+
+// ---- The platform's types since 2026-12-23 ----
+
+describe("platform types", () => {
+  const types = [
+    "short_ship", "late_otif", "damaged_unsaleables", "spoilage_shortdated", "receiving_miscount",
+    "label_pallet_asn", "pricing_error", "post_audit", "overage", "other", "promo_billback",
+  ];
+
+  it("every type has a label and flows through the pipeline", () => {
+    for (const t of types) {
+      expect(TYPE_LABELS[t], t).toBeDefined();
+      expect(TYPE_OPTIONS, t).toContain(TYPE_LABELS[t]);
+      expect(isOperational(makeDeduction({ deduction_type: t })), t).toBe(true);
+    }
+  });
+
+  it("traces a label fault and a late delivery to their own causes", () => {
+    const pack = { ...makeDeduction().pack_record!, label_scannable: false };
+    expect(rootCauseFor(makeDeduction({ deduction_type: "label_pallet_asn", pack_record: pack }))).toBe("Generic label");
+    expect(rootCauseFor(makeDeduction({ deduction_type: "late_otif" }))).toBe("Delivery missed window");
   });
 });

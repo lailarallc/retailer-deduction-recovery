@@ -322,7 +322,7 @@ def main() -> int:
     type_counts = dict(cur.execute(
         "SELECT deduction_type, COUNT(*) FROM int_all_deductions GROUP BY deduction_type"
     ).fetchall())
-    short_label = type_counts.get("short_ship", 0) + type_counts.get("label_fine", 0)
+    short_label = sum(type_counts.get(t, 0) for t in ("short_ship", "label_fine", "label_pallet_asn"))
     total_count = sum(type_counts.values())
     pct = short_label / total_count if total_count else 0
     if pct >= 0.40:
